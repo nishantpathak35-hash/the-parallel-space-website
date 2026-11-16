@@ -1816,6 +1816,747 @@
     #backToTopBtn:hover {
       background: #FFF;
     }
+  
+    /* =====================================================
+       HERO VIDEO ENHANCEMENTS & CONTROLS
+    ===================================================== */
+    .hero-video-element {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      filter: saturate(1.06) contrast(1.02);
+    }
+
+    .hero-video-fallback {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+      opacity: 0.90;
+    }
+
+    .hero-video-ctrl {
+      position: absolute;
+      bottom: 30px;
+      right: 36px;
+      z-index: 10;
+    }
+
+    .hero-video-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(197, 160, 89, 0.4);
+      border-radius: 40px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #141414;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      transition: var(--transition);
+    }
+
+    .hero-video-toggle-btn:hover {
+      background: #141414;
+      color: #FFFFFF;
+      border-color: #141414;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+      .hero-video-ctrl {
+        bottom: 20px;
+        right: 20px;
+      }
+      .hero-video-toggle-btn span {
+        display: none;
+      }
+    }
+
+    /* =====================================================
+       PROPRIETARY TECHNOLOGY: CONSTRUCT-O-GENIE SECTION
+    ===================================================== */
+    #technology {
+      padding: 130px 0;
+      background: #0B0B0C;
+      color: #F4F1EA;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #technology::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(197, 160, 89, 0.10) 1px, transparent 1px);
+      background-size: 36px 36px;
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    .tech-glow-orb {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(197, 160, 89, 0.12) 0%, transparent 70%);
+      top: 10%;
+      right: -100px;
+      pointer-events: none;
+      filter: blur(60px);
+    }
+
+    .tech-header {
+      margin-bottom: 64px;
+    }
+
+    .tech-header .section-tag {
+      color: var(--gold-light);
+    }
+
+    .tech-header .section-tag::before {
+      background: var(--gold-light);
+    }
+
+    .tech-header .heading-display {
+      color: #FFFFFF;
+    }
+
+    .tech-header .lead-paragraph {
+      color: #A3A099;
+      max-width: 660px;
+    }
+
+    /* Interactive Tech Console Layout */
+    .tech-console-wrapper {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 36px;
+      margin-bottom: 56px;
+      position: relative;
+      z-index: 2;
+    }
+
+    @media (max-width: 1024px) {
+      .tech-console-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Left Nav Modules */
+    .tech-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tech-nav-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      padding: 22px 24px;
+      background: rgba(22, 22, 24, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      text-align: left;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .tech-nav-card::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: transparent;
+      border-radius: 4px 0 0 4px;
+      transition: var(--transition);
+    }
+
+    .tech-nav-card:hover {
+      background: rgba(30, 30, 34, 0.85);
+      border-color: rgba(197, 160, 89, 0.3);
+      transform: translateX(4px);
+    }
+
+    .tech-nav-card.active {
+      background: rgba(35, 34, 32, 0.95);
+      border-color: var(--gold);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .tech-nav-card.active::before {
+      background: var(--gold);
+    }
+
+    .tech-nav-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: #C5A059;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+
+    .tech-nav-card.active .tech-nav-icon {
+      background: var(--gold);
+      color: #0B0B0C;
+    }
+
+    .tech-nav-meta h4 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #FFFFFF;
+      margin-bottom: 4px;
+      letter-spacing: -0.01em;
+    }
+
+    .tech-nav-meta span {
+      font-size: 12px;
+      color: #8E8B82;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* Right Display Stage */
+    .tech-stage {
+      background: #141416;
+      border: 1px solid rgba(197, 160, 89, 0.25);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    @media (max-width: 768px) {
+      .tech-stage {
+        padding: 24px 18px;
+      }
+    }
+
+    .tech-pane {
+      display: none;
+      animation: fadeInTech 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .tech-pane.active {
+      display: block;
+    }
+
+    @keyframes fadeInTech {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .tech-pane-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .tech-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 30px;
+      background: rgba(197, 160, 89, 0.15);
+      border: 1px solid rgba(197, 160, 89, 0.4);
+      color: var(--gold-light);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .tech-status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #6EE7B7;
+    }
+
+    .tech-status-indicator span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10B981;
+      box-shadow: 0 0 10px #10B981;
+    }
+
+    .tech-pane-title {
+      font-family: 'Cormorant Garamond', 'Times New Roman', Garamond, Georgia, serif;
+      font-size: clamp(2rem, 3.2vw, 2.7rem);
+      font-weight: 400;
+      color: #FFFFFF;
+      line-height: 1.22;
+      margin-bottom: 16px;
+    }
+
+    .tech-pane-desc {
+      font-size: 15px;
+      line-height: 1.75;
+      color: #B4B1AA;
+      margin-bottom: 30px;
+      max-width: 680px;
+    }
+
+    /* High-Tech Interactive UI Mockup Card inside Stage */
+    .tech-ui-mockup {
+      background: #09090A;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      font-family: 'Plus Jakarta Sans', monospace;
+      margin-bottom: 28px;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.8);
+    }
+
+    .tech-mockup-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 12px;
+      color: #8E8B82;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tech-mockup-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .tech-mockup-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .tech-mockup-dots span:nth-child(1) { background: #EF4444; }
+    .tech-mockup-dots span:nth-child(2) { background: #F59E0B; }
+    .tech-mockup-dots span:nth-child(3) { background: #10B981; }
+
+    .tech-data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .tech-data-table th {
+      text-align: left;
+      padding: 10px 12px;
+      color: #71717A;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+    }
+
+    .tech-data-table td {
+      padding: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      color: #E4E4E7;
+    }
+
+    .badge-locked {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: rgba(16, 185, 129, 0.15);
+      color: #34D399;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .badge-diff {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: rgba(197, 160, 89, 0.18);
+      color: #E5C383;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    /* Stage Key Highlights */
+    .tech-bullets {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .tech-bullet-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 14px;
+      color: #D4D4D8;
+    }
+
+    .tech-bullet-item i {
+      color: var(--gold);
+      margin-top: 4px;
+      font-size: 14px;
+    }
+
+    /* 4-Pillar Advantage Bar */
+    .tech-advantage-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 60px;
+      position: relative;
+      z-index: 2;
+    }
+
+    @media (max-width: 1024px) {
+      .tech-advantage-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .tech-advantage-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tech-adv-card {
+      background: rgba(22, 22, 24, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-md);
+      padding: 28px 24px;
+      transition: var(--transition);
+    }
+
+    .tech-adv-card:hover {
+      border-color: rgba(197, 160, 89, 0.4);
+      transform: translateY(-4px);
+      background: rgba(28, 28, 32, 0.85);
+    }
+
+    .tech-adv-num {
+      font-family: 'Cormorant Garamond', 'Times New Roman', Garamond, Georgia, serif;
+      font-size: 32px;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 12px;
+      line-height: 1;
+    }
+
+    .tech-adv-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+    }
+
+    .tech-adv-desc {
+      font-size: 13.5px;
+      color: #9CA3AF;
+      line-height: 1.6;
+    }
+
+    /* =====================================================
+       EXECUTIVE "START YOUR PROJECT" POP-UP MODAL
+    ===================================================== */
+    .start-project-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 8, 10, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .start-project-modal-backdrop.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: all;
+    }
+
+    .start-project-modal-card {
+      background: #FDFCF9;
+      color: #141414;
+      border: 1px solid rgba(197, 160, 89, 0.4);
+      border-radius: var(--radius-lg);
+      max-width: 820px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 44px;
+      box-shadow: 0 35px 90px rgba(0, 0, 0, 0.6);
+      position: relative;
+      transform: scale(0.96) translateY(14px);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .start-project-modal-backdrop.active .start-project-modal-card {
+      transform: scale(1) translateY(0);
+    }
+
+    @media (max-width: 768px) {
+      .start-project-modal-card {
+        padding: 30px 20px;
+      }
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(20, 20, 20, 0.05);
+      border: 1px solid rgba(20, 20, 20, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: #141414;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .modal-close-btn:hover {
+      background: #141414;
+      color: #FFFFFF;
+      transform: rotate(90deg);
+    }
+
+    .modal-header-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #9E7D3B;
+      margin-bottom: 12px;
+    }
+
+    .modal-header-title {
+      font-family: 'Cormorant Garamond', 'Times New Roman', Garamond, Georgia, serif;
+      font-size: clamp(2rem, 3.4vw, 2.8rem);
+      font-weight: 500;
+      line-height: 1.18;
+      color: #0E0E0E;
+      margin-bottom: 12px;
+      padding-right: 40px;
+    }
+
+    .modal-header-desc {
+      font-size: 14px;
+      line-height: 1.65;
+      color: #55524B;
+      margin-bottom: 28px;
+    }
+
+    /* Modal Form Fieldsets */
+    .modal-section-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #0E0E0E;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-chips-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .modal-chip-btn {
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+      border: 1px solid rgba(20, 20, 20, 0.15);
+      color: #2D2B26;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+
+    .modal-chip-btn:hover {
+      border-color: #9E7D3B;
+      background: rgba(197, 160, 89, 0.08);
+    }
+
+    .modal-chip-btn.active {
+      background: #0E0E0E;
+      color: #FFFFFF;
+      border-color: #0E0E0E;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+    }
+
+    .modal-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 640px) {
+      .modal-form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .modal-input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .modal-input-group label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #38352F;
+    }
+
+    .modal-input-group input,
+    .modal-input-group select,
+    .modal-input-group textarea {
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(20, 20, 20, 0.18);
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 14px;
+      color: #141414;
+      transition: var(--transition);
+      outline: none;
+    }
+
+    .modal-input-group input:focus,
+    .modal-input-group select:focus,
+    .modal-input-group textarea:focus {
+      border-color: #9E7D3B;
+      box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.18);
+    }
+
+    .modal-checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+      cursor: pointer;
+      font-size: 13.5px;
+      color: #38352F;
+      font-weight: 500;
+    }
+
+    .modal-checkbox-row input {
+      accent-color: #9E7D3B;
+      width: 17px;
+      height: 17px;
+      cursor: pointer;
+    }
+
+    .modal-submit-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+    }
+
+    .modal-trust-note {
+      font-size: 12px;
+      color: #716E66;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Success State */
+    .modal-success-screen {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .modal-success-screen.active {
+      display: block;
+      animation: fadeInTech 0.4s ease forwards;
+    }
+
+    .modal-success-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.12);
+      border: 2px solid #10B981;
+      color: #10B981;
+      font-size: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+    }
+
   </style>
 </head>
 <body>
@@ -1835,6 +2576,7 @@
           <div class="nav-menu">
             <a href="#about" class="nav-menu-link">About</a>
             <a href="#services" class="nav-menu-link">Services</a>
+            <a href="#technology" class="nav-menu-link">Technology</a>
             <a href="#projects" class="nav-menu-link">Projects</a>
             <a href="#process" class="nav-menu-link">Process</a>
             <a href="#faq" class="nav-menu-link">FAQ</a>
@@ -1842,10 +2584,10 @@
           </div>
 
           <div class="nav-actions">
-            <a href="#contact" class="btn btn-gold">
-              <span>Get a Quote</span>
+            <button type="button" class="btn btn-gold start-project-trigger" id="navStartProjectBtn">
+              <span>Start Your Project</span>
               <i class="fa-solid fa-arrow-right"></i>
-            </a>
+            </button>
             <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle navigation menu">
               <span></span><span></span><span></span>
             </button>
@@ -1859,10 +2601,15 @@
   <div class="mobile-nav-drawer" id="mobileDrawer">
     <a href="#about" class="mobile-nav-link">About</a>
     <a href="#services" class="mobile-nav-link">Services</a>
+    <a href="#technology" class="mobile-nav-link">Technology</a>
     <a href="#projects" class="mobile-nav-link">Projects</a>
     <a href="#process" class="mobile-nav-link">Process</a>
     <a href="#faq" class="mobile-nav-link">FAQ</a>
     <a href="#contact" class="mobile-nav-link">Contact</a>
+    <button type="button" class="btn btn-gold start-project-trigger" style="margin-top: 14px;">
+      <span>Start Your Project</span>
+      <i class="fa-solid fa-arrow-right"></i>
+    </button>
   </div>
 
   <!-- =====================================================
@@ -1870,9 +2617,21 @@
   ===================================================== -->
   <section id="hero">
     <div class="hero-media-wrapper">
+      <video
+        id="heroVideo"
+        autoplay
+        loop
+        muted
+        playsinline
+        poster="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1920&q=90"
+        class="hero-video-element"
+      >
+        <source src="https://buildtrixindia.com/wp-content/uploads/2026/07/BUILDTRIX-hd.mp4" type="video/mp4" />
+      </video>
       <img
         src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1920&q=90"
         alt="Luxurious daylight commercial office interior"
+        class="hero-video-fallback"
       />
     </div>
     <div class="hero-vignette"></div>
@@ -1896,13 +2655,13 @@
         </p>
 
         <div class="hero-button-group">
-          <a href="#contact" class="btn btn-gold">
-            <span>Book Consultation</span>
+          <button type="button" class="btn btn-gold start-project-trigger">
+            <span>Start Your Project</span>
             <i class="fa-solid fa-arrow-right"></i>
-          </a>
-          <a href="#projects" class="btn btn-outline">
-            <span>Explore Portfolio</span>
-            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+          <a href="#technology" class="btn btn-outline">
+            <span>Explore Construct-O-Genie™</span>
+            <i class="fa-solid fa-microchip"></i>
           </a>
         </div>
 
@@ -1925,6 +2684,14 @@
           </div>
         </div>
       </div>
+    </div>
+
+    <!-- Ambient Video Controls -->
+    <div class="hero-video-ctrl">
+      <button type="button" id="heroVideoToggle" class="hero-video-toggle-btn" aria-label="Toggle ambient video">
+        <i class="fa-solid fa-pause"></i>
+        <span>3D Pre-Viz Video</span>
+      </button>
     </div>
   </section>
 
@@ -2173,6 +2940,409 @@
             <li><i class="fa-solid fa-chevron-right"></i> NFPA compliant fire sprinkler &amp; hydrant systems</li>
             <li><i class="fa-solid fa-chevron-right"></i> Power distribution, LT panels &amp; diesel gensets</li>
           </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =====================================================
+       PROPRIETARY TECHNOLOGY: CONSTRUCT-O-GENIE™ D&B OS
+  ===================================================== -->
+  <section id="technology">
+    <div class="tech-glow-orb"></div>
+    <div class="container">
+      <div class="tech-header">
+        <div class="section-tag">
+          Proprietary Commercial D&B Operating System
+        </div>
+        <h2 class="heading-display">
+          Algorithmic Precision.<br />
+          Powered by <em>Construct-O-Genie™.</em>
+        </h2>
+        <p class="lead-paragraph">
+          Traditional commercial fit-outs are plagued by drawing-to-site disconnects, unapproved vendor variations, and opaque site progress. Boss Interiors operates on Construct-O-Genie™ — our in-house enterprise OS that connects BIM architectural models, live BOQ budgets, and on-site mobile telemetry into one unified command center.
+        </p>
+      </div>
+
+      <!-- Interactive Tech Console -->
+      <div class="tech-console-wrapper">
+        <!-- Module Selector Cards -->
+        <div class="tech-nav-list" role="tablist">
+          <button type="button" class="tech-nav-card active" data-tech-tab="tab-boq" role="tab" aria-selected="true">
+            <div class="tech-nav-icon">
+              <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <div class="tech-nav-meta">
+              <h4>Drawing-to-BOQ Lock</h4>
+              <span>GFC Revisions &amp; Budget Spine</span>
+            </div>
+          </button>
+
+          <button type="button" class="tech-nav-card" data-tech-tab="tab-control" role="tab" aria-selected="false">
+            <div class="tech-nav-icon">
+              <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <div class="tech-nav-meta">
+              <h4>Command Centre &amp; S-Curves</h4>
+              <span>Live Multi-Site Telemetry</span>
+            </div>
+          </button>
+
+          <button type="button" class="tech-nav-card" data-tech-tab="tab-field" role="tab" aria-selected="false">
+            <div class="tech-nav-icon">
+              <i class="fa-solid fa-mobile-screen-button"></i>
+            </div>
+            <div class="tech-nav-meta">
+              <h4>Mobile Field Telemetry</h4>
+              <span>Digital DPR &amp; Joint Sign-Offs</span>
+            </div>
+          </button>
+
+          <button type="button" class="tech-nav-card" data-tech-tab="tab-procure" role="tab" aria-selected="false">
+            <div class="tech-nav-icon">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div class="tech-nav-meta">
+              <h4>3-Way Procurement Engine</h4>
+              <span>Zero Duplicate Invoicing</span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Stage Display Panes -->
+        <div class="tech-stage">
+          <!-- Pane 1: Drawing-to-BOQ Financial Lock -->
+          <div class="tech-pane active" id="pane-tab-boq" role="tabpanel">
+            <div class="tech-pane-top">
+              <span class="tech-badge">
+                <i class="fa-solid fa-code-compare"></i> Module 01: Financial Locking
+              </span>
+              <div class="tech-status-indicator">
+                <span></span> GFC Version Locked: REV-04.2
+              </div>
+            </div>
+            <h3 class="tech-pane-title">Accurate Estimation Linked Directly to Your BOQ.</h3>
+            <p class="tech-pane-desc">
+              Every architectural drawing revision is dynamically mapped to trade packages and material takeoffs. Purchase orders are programmatically locked against approved budget lines, eliminating unexpected cost escalations before mobilization.
+            </p>
+
+            <!-- High-Tech Mockup -->
+            <div class="tech-ui-mockup">
+              <div class="tech-mockup-header">
+                <div class="tech-mockup-dots">
+                  <span></span><span></span><span></span>
+                </div>
+                <div>PROJECT: HORIZON-04 &nbsp;|&nbsp; GFC DIFF: REV-04.2 vs REV-03.0</div>
+                <div class="badge-locked"><i class="fa-solid fa-lock"></i> BOQ LOCKED</div>
+              </div>
+              <table class="tech-data-table">
+                <thead>
+                  <tr>
+                    <th>BOQ Code</th>
+                    <th>Specification Package</th>
+                    <th>Qty</th>
+                    <th>Unit Rate</th>
+                    <th>Audit Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="color:#C5A059; font-weight:600;">BOQ-04.01.A</td>
+                    <td>Acoustic Wall Panelling (Fluted Oak Veneer)</td>
+                    <td>480 SQ.M</td>
+                    <td>₹5,450</td>
+                    <td><span class="badge-locked"><i class="fa-solid fa-check"></i> 100% GFC Sync</span></td>
+                  </tr>
+                  <tr>
+                    <td style="color:#C5A059; font-weight:600;">BOQ-02.04.C</td>
+                    <td>Slim Double Glazed Acoustic Glass (DORMA)</td>
+                    <td>310 SQ.M</td>
+                    <td>₹8,900</td>
+                    <td><span class="badge-locked"><i class="fa-solid fa-check"></i> PO Budget Bound</span></td>
+                  </tr>
+                  <tr>
+                    <td style="color:#C5A059; font-weight:600;">BOQ-06.12.B</td>
+                    <td>Low-Smoke Zero-Halogen Electrical Risers</td>
+                    <td>1,240 R.M</td>
+                    <td>₹1,250</td>
+                    <td><span class="badge-diff"><i class="fa-solid fa-shield"></i> Verified Takeoff</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="tech-bullets">
+              <div class="tech-bullet-item">
+                <i class="fa-solid fa-check-double"></i>
+                <span>Automatic tracking of architectural drawing revisions with instant cost impact.</span>
+              </div>
+              <div class="tech-bullet-item">
+                <i class="fa-solid fa-check-double"></i>
+                <span>Strict PO line-item locking preventing site over-ordering &amp; unauthorized trade spend.</span>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-gold start-project-trigger" data-typology="Corporate Office">
+              <span>Request BOQ Walkthrough</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+
+          <!-- Pane 2: Multi-Site Executive Command Centre -->
+          <div class="tech-pane" id="pane-tab-control" role="tabpanel">
+            <div class="tech-pane-top">
+              <span class="tech-badge">
+                <i class="fa-solid fa-chart-pie"></i> Module 02: Portfolio Command
+              </span>
+              <div class="tech-status-indicator">
+                <span></span> Portfolio Health: 99.4% On Schedule
+              </div>
+            </div>
+            <h3 class="tech-pane-title">Real-Time Progress &amp; Cost Tracking Across All Sites.</h3>
+            <p class="tech-pane-desc">
+              Designed for enterprise CXOs, Commercial Directors, and Facility Heads. Monitor actual site physical velocity against planned baseline S-curves, track cash-flow disbursements, and preempt risks before handover dates are impacted.
+            </p>
+
+            <div class="tech-ui-mockup">
+              <div class="tech-mockup-header">
+                <div class="tech-mockup-dots">
+                  <span></span><span></span><span></span>
+                </div>
+                <div>EXECUTIVE PORTFOLIO OVERSIGHT &nbsp;|&nbsp; 4 ACTIVE COMMISSIONS</div>
+                <div class="badge-locked"><i class="fa-solid fa-bolt"></i> ZERO MILESTONE OVERRUN</div>
+              </div>
+              <table class="tech-data-table">
+                <thead>
+                  <tr>
+                    <th>Active Commission</th>
+                    <th>Location</th>
+                    <th>Carpet Area</th>
+                    <th>Physical Velocity</th>
+                    <th>Critical Path Health</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="color:#FFFFFF; font-weight:600;">Horizon Workspace HQ</td>
+                    <td>DLF Cyber City, GGN</td>
+                    <td>42,500 sq.ft</td>
+                    <td style="color:#34D399; font-weight:600;">67% (Ahead +3 Days)</td>
+                    <td><span class="badge-locked">Healthy</span></td>
+                  </tr>
+                  <tr>
+                    <td style="color:#FFFFFF; font-weight:600;">Starlight Fintech Hub</td>
+                    <td>BKC, Mumbai</td>
+                    <td>68,000 sq.ft</td>
+                    <td style="color:#34D399; font-weight:600;">84% (Finishing Stage)</td>
+                    <td><span class="badge-locked">Healthy</span></td>
+                  </tr>
+                  <tr>
+                    <td style="color:#FFFFFF; font-weight:600;">Aura Biotech R&amp;D Facility</td>
+                    <td>Whitefield, BLR</td>
+                    <td>35,000 sq.ft</td>
+                    <td style="color:#E5C383; font-weight:600;">42% (MEP Rough-in)</td>
+                    <td><span class="badge-diff">Audit Scheduled</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="tech-bullets">
+              <div class="tech-bullet-item">
+                <i class="fa-solid fa-check-double"></i>
+                <span>Automated S-curve tracking with proactive critical-path delay forecasting.</span>
+              </div>
+              <div class="tech-bullet-item">
+                <i class="fa-solid fa-check-double"></i>
+                <span>Role-based access permissions for Project Directors, Quantity Surveyors &amp; Clients.</span>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-gold start-project-trigger" data-typology="Corporate Office">
+              <span>Schedule Command Center Demo</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+
+          <!-- Pane 3: Field-to-Cloud Mobile Site Sync -->
+          <div class="tech-pane" id="pane-tab-field" role="tabpanel">
+            <div class="tech-pane-top">
+              <span class="tech-badge">
+                <i class="fa-solid fa-mobile-screen"></i> Module 03: Field Telemetry
+              </span>
+              <div class="tech-status-indicator">
+                <span></span> Field Supervisors Online: 18 Sites Active
+              </div>
+            </div>
+            <h3 class="tech-pane-title">Digital Daily Progress Reports &amp; Joint Measurements.</h3>
+            <p class="tech-pane-desc">
+              Equip our in-house site engineers with our native mobile application. Log trade-wise manpower strength, record material gate receipts (GRN), pin geo-tagged photographs to 2D CAD layouts, and execute client-verified Joint Measurement Records (JMR).
+            </p>
+
+            <div class="tech-ui-mockup">
+              <div class="tech-mockup-header">
+                <div class="tech-mockup-dots">
+                  <span></span><span></span><span></span>
+                </div>
+                <div>MOBILE DPR LOG: SITE #COG-26041 &nbsp;|&nbsp; TODAY'S SITE TELEMETRY</div>
+                <div class="badge-locked"><i class="fa-solid fa-circle-check"></i> JMR SIGNED</div>
+              </div>
+              <table class="tech-data-table">
+                <thead>
+                  <tr>
+                    <th>Log Stream</th>
+                    <th>Site Metric</th>
+                    <th>Verification Timestamp</th>
+                    <th>Quality Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Daily Skilled Manpower</td>
+                    <td>42 Trades (Carpentry, HVAC, Electrical)</td>
+                    <td>08:30 AM Shift Start</td>
+                    <td><span class="badge-locked">100% Strength</span></td>
+                  </tr>
+                  <tr>
+                    <td>Gate Inward (GRN)</td>
+                    <td>120 Acoustic Ceiling Baffles (Saint-Gobain)</td>
+                    <td>11:45 AM Delivery Scan</td>
+                    <td><span class="badge-locked">QC Passed</span></td>
+                  </tr>
+                  <tr>
+                    <td>Digital Snag Pinning</td>
+                    <td>Executive Boardroom Level 15 CAD Pin #22</td>
+                    <td>03:15 PM Rectified</td>
+                    <td><span class="badge-locked">Zero Snags</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="tech-bullets">
+              <div class="tech-bullet-item">
+                <i class="fa-solid fa-check-double"></i>
+                <span>Zero paper bureaucracy: All DPRs, material inspections, and gate passes stored in cloud.</span>
+              </div>
+              <div class="tech-bullet-item">
+                <i class="fa-solid fa-check-double"></i>
+                <span>Digital JMR sign-off with client project managers prevents billing disputes at handover.</span>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-gold start-project-trigger" data-typology="Corporate Office">
+              <span>View Sample Site DPR</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+
+          <!-- Pane 4: Automated 3-Way Procurement Engine -->
+          <div class="tech-pane" id="pane-tab-procure" role="tabpanel">
+            <div class="tech-pane-top">
+              <span class="tech-badge">
+                <i class="fa-solid fa-receipt"></i> Module 04: Procurement Engine
+              </span>
+              <div class="tech-status-indicator">
+                <span></span> Audit Engine: Active Reconciliation
+              </div>
+            </div>
+            <h3 class="tech-pane-title">Automated 3-Way Reconciliation &amp; Zero Duplicate Invoicing.</h3>
+            <p class="tech-pane-desc">
+              Protecting client capital requires military-grade fiscal governance. Construct-O-Genie™ runs automated 3-way matching between Purchase Orders, Site Gate Receipts (GRN), and Vendor Invoices — making duplicate bills or phantom supplies structurally impossible.
+            </p>
+
+            <div class="tech-ui-mockup">
+              <div class="tech-mockup-header">
+                <div class="tech-mockup-dots">
+                  <span></span><span></span><span></span>
+                </div>
+                <div>3-WAY RECONCILIATION ENGINE &nbsp;|&nbsp; VENDOR PACKAGE: HVAC &amp; MEP</div>
+                <div class="badge-locked"><i class="fa-solid fa-shield-check"></i> AUDIT PASSED</div>
+              </div>
+              <table class="tech-data-table">
+                <thead>
+                  <tr>
+                    <th>Verification Stage</th>
+                    <th>Document ID</th>
+                    <th>Reconciled Amount</th>
+                    <th>Discrepancy</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>1. Approved PO</td>
+                    <td>PO-COG-MEP-0182</td>
+                    <td>₹34,50,000</td>
+                    <td><span class="badge-locked">₹0.00 Variance</span></td>
+                  </tr>
+                  <tr>
+                    <td>2. Physical Gate GRN</td>
+                    <td>GRN-DELHI-0941</td>
+                    <td>₹34,50,000</td>
+                    <td><span class="badge-locked">100% Received</span></td>
+                  </tr>
+                  <tr>
+                    <td>3. Vendor Tax Invoice</td>
+                    <td>INV-DAIKIN-2026-99</td>
+                    <td>₹34,50,000</td>
+                    <td><span class="badge-locked">Approved &amp; Cleared</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="tech-bullets">
+              <div class="tech-bullet-item">
+                <i class="fa-solid fa-check-double"></i>
+                <span>Strict GST &amp; TDS compliance engine with automatic vendor retention tracking.</span>
+              </div>
+              <div class="tech-bullet-item">
+                <i class="fa-solid fa-check-double"></i>
+                <span>Transparent client running account (RA) bills backed by verified physical measurements.</span>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-gold start-project-trigger" data-typology="Corporate Office">
+              <span>Book Financial Governance Briefing</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Pillar Advantage Cards -->
+      <div class="tech-advantage-grid">
+        <div class="tech-adv-card">
+          <div class="tech-adv-num">01</div>
+          <h3 class="tech-adv-title">24/7 Client Transparency Portal</h3>
+          <p class="tech-adv-desc">
+            Direct CXO access to live site camera feeds, weekly 4K drone progress logs, and drawing archives from any device.
+          </p>
+        </div>
+
+        <div class="tech-adv-card">
+          <div class="tech-adv-num">02</div>
+          <h3 class="tech-adv-title">Zero Financial Surprises</h3>
+          <p class="tech-adv-desc">
+            Fixed-rate contractual commitment backed by algorithmic BOQ estimation. Unapproved variation bills are structurally impossible.
+          </p>
+        </div>
+
+        <div class="tech-adv-card">
+          <div class="tech-adv-num">03</div>
+          <h3 class="tech-adv-title">Single Turnkey Accountability</h3>
+          <p class="tech-adv-desc">
+            No finger-pointing between architects and contractors. One unified team takes total legal and execution responsibility.
+          </p>
+        </div>
+
+        <div class="tech-adv-card">
+          <div class="tech-adv-num">04</div>
+          <h3 class="tech-adv-title">Snag-Free Handover Standard</h3>
+          <p class="tech-adv-desc">
+            Every room undergoes a 280-point digital checklist, 360° virtual scan, and comprehensive MEP commissioning audit before keys handoff.
+          </p>
         </div>
       </div>
     </div>
@@ -3136,6 +4306,302 @@
         e.target.reset();
       }, 4500);
     }
+  
+    /* =====================================================
+       VIDEO CONTROLS & ARCHITECTURAL PRE-VIZ TOGGLE
+    ===================================================== */
+    const heroVideo = document.getElementById('heroVideo');
+    const heroVideoToggle = document.getElementById('heroVideoToggle');
+
+    if (heroVideo && heroVideoToggle) {
+      heroVideoToggle.addEventListener('click', () => {
+        if (heroVideo.paused) {
+          heroVideo.play();
+          heroVideoToggle.innerHTML = '<i class="fa-solid fa-pause"></i><span>3D Pre-Viz Video</span>';
+        } else {
+          heroVideo.pause();
+          heroVideoToggle.innerHTML = '<i class="fa-solid fa-play"></i><span>Play Video</span>';
+        }
+      });
+    }
+
+    /* =====================================================
+       CONSTRUCT-O-GENIE™ INTERACTIVE TECH CONSOLE TABS
+    ===================================================== */
+    const techCards = document.querySelectorAll('.tech-nav-card');
+    const techPanes = document.querySelectorAll('.tech-pane');
+
+    techCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const tabId = card.getAttribute('data-tech-tab');
+
+        // Update active card
+        techCards.forEach(c => {
+          c.classList.remove('active');
+          c.setAttribute('aria-selected', 'false');
+        });
+        card.classList.add('active');
+        card.setAttribute('aria-selected', 'true');
+
+        // Update active pane
+        techPanes.forEach(pane => {
+          pane.classList.remove('active');
+        });
+        const targetPane = document.getElementById('pane-' + tabId);
+        if (targetPane) {
+          targetPane.classList.add('active');
+        }
+      });
+    });
+
+    /* =====================================================
+       "START YOUR PROJECT" POP-UP MODAL ENGINE
+    ===================================================== */
+    const startProjectModal = document.getElementById('startProjectModal');
+    const modalCloseBtn = document.getElementById('modalCloseBtn');
+    const startTriggers = document.querySelectorAll('.start-project-trigger');
+    const formContainer = document.getElementById('modalFormContainer');
+    const successScreen = document.getElementById('modalSuccessScreen');
+
+    function openStartProjectModal(presetTypology) {
+      if (startProjectModal) {
+        startProjectModal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+
+        if (presetTypology) {
+          const matchingChip = document.querySelector(`#typologyChips .modal-chip-btn[data-val="${presetTypology}"]`);
+          if (matchingChip) matchingChip.click();
+        }
+      }
+    }
+
+    function closeStartProjectModal() {
+      if (startProjectModal) {
+        startProjectModal.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    }
+
+    startTriggers.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const preset = btn.getAttribute('data-typology') || '';
+        openStartProjectModal(preset);
+      });
+    });
+
+    if (modalCloseBtn) {
+      modalCloseBtn.addEventListener('click', closeStartProjectModal);
+    }
+
+    if (startProjectModal) {
+      startProjectModal.addEventListener('click', (e) => {
+        if (e.target === startProjectModal) {
+          closeStartProjectModal();
+        }
+      });
+    }
+
+    // Keyboard ESC listener
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && startProjectModal && startProjectModal.classList.contains('active')) {
+        closeStartProjectModal();
+      }
+    });
+
+    // Helper for interactive chips (Typology, Area, Timeline)
+    function setupModalChips(containerId, hiddenInputId) {
+      const container = document.getElementById(containerId);
+      const hiddenInput = document.getElementById(hiddenInputId);
+      if (!container || !hiddenInput) return;
+
+      const chips = container.querySelectorAll('.modal-chip-btn');
+      chips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          chips.forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          hiddenInput.value = chip.getAttribute('data-val');
+        });
+      });
+    }
+
+    setupModalChips('typologyChips', 'selectedTypology');
+    setupModalChips('areaChips', 'selectedArea');
+    setupModalChips('timelineChips', 'selectedTimeline');
+
+    // Handle Form Submission
+    function handleStartProjectSubmit(e) {
+      e.preventDefault();
+      const submitBtn = document.getElementById('modalSubmitBtn');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Securing Brief...';
+      }
+
+      // Generate random reference code
+      const randomCode = '#BI-2026-' + Math.floor(1000 + Math.random() * 9000);
+      const refElem = document.getElementById('modalRefId');
+      if (refElem) refElem.textContent = randomCode;
+
+      setTimeout(() => {
+        if (formContainer) formContainer.style.display = 'none';
+        if (successScreen) successScreen.classList.add('active');
+      }, 700);
+    }
+
   </script>
+
+  <!-- =====================================================
+       EXECUTIVE "START YOUR PROJECT" POP-UP MODAL
+  ===================================================== -->
+  <div class="start-project-modal-backdrop" id="startProjectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="start-project-modal-card">
+      <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Close dialog">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div id="modalFormContainer">
+        <div class="modal-header-tag">
+          Commercial Design &amp; Build Initiation
+        </div>
+        <h3 class="modal-header-title" id="modalTitle">
+          Start Your Commercial Project With Boss Interiors
+        </h3>
+        <p class="modal-header-desc">
+          Directly consult with our Principal Commercial Director. Receive a spatial feasibility assessment, milestone delivery schedule, and indicative budget parameters within 4 business hours.
+        </p>
+
+        <form id="startProjectForm" onsubmit="handleStartProjectSubmit(event)">
+          <!-- Step 1: Typology -->
+          <div class="modal-section-title">
+            <i class="fa-solid fa-building"></i> 1. Select Space Typology
+          </div>
+          <div class="modal-chips-grid" id="typologyChips">
+            <button type="button" class="modal-chip-btn active" data-val="Corporate Office">
+              <i class="fa-solid fa-briefcase"></i> Corporate Office
+            </button>
+            <button type="button" class="modal-chip-btn" data-val="Co-Working Hub">
+              <i class="fa-solid fa-users-rectangle"></i> Co-Working Hub
+            </button>
+            <button type="button" class="modal-chip-btn" data-val="Retail Flagship">
+              <i class="fa-solid fa-store"></i> Retail Flagship / Showroom
+            </button>
+            <button type="button" class="modal-chip-btn" data-val="Tech &amp; R&amp;D Facility">
+              <i class="fa-solid fa-microchip"></i> Tech &amp; R&amp;D Facility
+            </button>
+            <button type="button" class="modal-chip-btn" data-val="Commercial Hospitality">
+              <i class="fa-solid fa-utensils"></i> Commercial Hospitality
+            </button>
+          </div>
+          <input type="hidden" name="project_typology" id="selectedTypology" value="Corporate Office" />
+
+          <!-- Step 2: Carpet Area -->
+          <div class="modal-section-title">
+            <i class="fa-solid fa-ruler-combined"></i> 2. Approximate Carpet Area (Sq. Ft.)
+          </div>
+          <div class="modal-chips-grid" id="areaChips">
+            <button type="button" class="modal-chip-btn" data-val="Under 5,000 sq ft">&lt; 5,000 sq.ft</button>
+            <button type="button" class="modal-chip-btn active" data-val="5,000 - 15,000 sq ft">5,000 – 15,000 sq.ft</button>
+            <button type="button" class="modal-chip-btn" data-val="15,000 - 35,000 sq ft">15,000 – 35,000 sq.ft</button>
+            <button type="button" class="modal-chip-btn" data-val="35,000 - 75,000 sq ft">35,000 – 75,000 sq.ft</button>
+            <button type="button" class="modal-chip-btn" data-val="75,000+ sq ft">75,000+ sq.ft</button>
+          </div>
+          <input type="hidden" name="carpet_area" id="selectedArea" value="5,000 - 15,000 sq ft" />
+
+          <!-- Step 3: Target Timeline -->
+          <div class="modal-section-title">
+            <i class="fa-regular fa-calendar-days"></i> 3. Planned Handover Urgency
+          </div>
+          <div class="modal-chips-grid" id="timelineChips">
+            <button type="button" class="modal-chip-btn" data-val="Immediate (< 45 Days)">Immediate (&lt; 45 Days)</button>
+            <button type="button" class="modal-chip-btn active" data-val="Standard (60 - 90 Days)">Standard (60 – 90 Days)</button>
+            <button type="button" class="modal-chip-btn" data-val="Strategic Planning (3+ Months)">Strategic Planning (3+ Months)</button>
+          </div>
+          <input type="hidden" name="timeline" id="selectedTimeline" value="Standard (60 - 90 Days)" />
+
+          <!-- Step 4: Enterprise & Contact Info -->
+          <div class="modal-section-title">
+            <i class="fa-solid fa-user-tie"></i> 4. Enterprise &amp; Contact Details
+          </div>
+          <div class="modal-form-grid">
+            <div class="modal-input-group">
+              <label for="modalFullName">Full Name *</label>
+              <input type="text" id="modalFullName" name="full_name" placeholder="e.g. Vikram Malhotra" required />
+            </div>
+            <div class="modal-input-group">
+              <label for="modalWorkEmail">Corporate Email *</label>
+              <input type="email" id="modalWorkEmail" name="work_email" placeholder="vikram@enterprise.com" required />
+            </div>
+            <div class="modal-input-group">
+              <label for="modalPhone">Phone / WhatsApp *</label>
+              <input type="tel" id="modalPhone" name="phone" placeholder="+91 98765 43210" required />
+            </div>
+            <div class="modal-input-group">
+              <label for="modalCompany">Company / Enterprise Name *</label>
+              <input type="text" id="modalCompany" name="company" placeholder="e.g. Acme FinTech Corp" required />
+            </div>
+            <div class="modal-input-group">
+              <label for="modalCity">Project Location / City *</label>
+              <select id="modalCity" name="city" required>
+                <option value="Delhi NCR (Gurugram / Noida / Delhi)">Delhi NCR (Gurugram / Noida / Delhi)</option>
+                <option value="Mumbai MMR (BKC / Lower Parel / Andheri)">Mumbai MMR (BKC / Lower Parel / Andheri)</option>
+                <option value="Bengaluru (Whitefield / ORR / Indiranagar)">Bengaluru (Whitefield / ORR / Indiranagar)</option>
+                <option value="Hyderabad (Hitec City / Financial District)">Hyderabad (Hitec City / Financial District)</option>
+                <option value="Pune (Hinjewadi / Kalyani Nagar)">Pune (Hinjewadi / Kalyani Nagar)</option>
+                <option value="Other Commercial Hub">Other Commercial Hub</option>
+              </select>
+            </div>
+            <div class="modal-input-group">
+              <label for="modalScope">Brief Space Scope / Notes (Optional)</label>
+              <input type="text" id="modalScope" name="notes" placeholder="e.g. 120 workstations, 4 meeting rooms, cafe" />
+            </div>
+          </div>
+
+          <label class="modal-checkbox-row">
+            <input type="checkbox" name="demo_requested" checked />
+            <span>Include a live Construct-O-Genie™ ERP &amp; BOQ demonstration with my proposal.</span>
+          </label>
+
+          <div class="modal-submit-row">
+            <div class="modal-trust-note">
+              <i class="fa-solid fa-lock" style="color:#9E7D3B;"></i>
+              <span>Strict Non-Disclosure Agreement (NDA) Protected.</span>
+            </div>
+            <button type="submit" class="btn btn-gold" id="modalSubmitBtn" style="min-width: 220px;">
+              <span>Submit Project Brief</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Success Confirmation Screen -->
+      <div class="modal-success-screen" id="modalSuccessScreen">
+        <div class="modal-success-icon">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <div class="modal-header-tag">Project Brief Received</div>
+        <h3 class="modal-header-title" style="padding-right: 0;">
+          Thank You! Your Commercial Brief is Logged.
+        </h3>
+        <p class="modal-header-desc" style="max-width: 520px; margin: 0 auto 24px;">
+          Your request has been routed directly to Boss Interiors' Principal Design &amp; Build Team. Reference ID: <strong style="color: #9E7D3B;" id="modalRefId">#BI-2026-8492</strong>.
+        </p>
+        <p style="font-size: 14px; color: #55524B; margin-bottom: 30px;">
+          Our Commercial Director will review your parameters and contact you via phone and email within <strong>4 business hours</strong> with initial spatial layouts and indicative budget metrics.
+        </p>
+        <div style="display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
+          <a href="https://wa.me/919999999999?text=Hello%20Boss%20Interiors,%20I%20just%20submitted%20a%20project%20brief" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            <i class="fa-brands fa-whatsapp" style="color: #25D366;"></i>
+            <span>Chat on WhatsApp</span>
+          </a>
+          <button type="button" class="btn btn-gold" onclick="closeStartProjectModal()">
+            <span>Done &amp; Return to Site</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
 </body>
 </html>
