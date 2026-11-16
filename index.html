@@ -1885,57 +1885,42 @@
     }
 
     /* =====================================================
-       PROPRIETARY TECHNOLOGY: CONSTRUCT-O-GENIE SECTION
+       SMART TECHNOLOGY ADVANTAGE (BRIGHT & LUMINOUS)
     ===================================================== */
     #technology {
-      padding: 130px 0;
-      background: #0B0B0C;
-      color: #F4F1EA;
+      padding: 120px 0;
+      background: #FBF9F5;
+      color: #141414;
       position: relative;
       overflow: hidden;
-    }
-
-    #technology::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(rgba(197, 160, 89, 0.10) 1px, transparent 1px);
-      background-size: 36px 36px;
-      pointer-events: none;
-      opacity: 0.6;
-    }
-
-    .tech-glow-orb {
-      position: absolute;
-      width: 500px;
-      height: 500px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(197, 160, 89, 0.12) 0%, transparent 70%);
-      top: 10%;
-      right: -100px;
-      pointer-events: none;
-      filter: blur(60px);
+      border-top: 1px solid rgba(20, 20, 20, 0.06);
+      border-bottom: 1px solid rgba(20, 20, 20, 0.06);
     }
 
     .tech-header {
-      margin-bottom: 64px;
+      margin-bottom: 56px;
     }
 
     .tech-header .section-tag {
-      color: var(--gold-light);
+      color: #9E7D3B;
     }
 
     .tech-header .section-tag::before {
-      background: var(--gold-light);
+      background: #9E7D3B;
     }
 
     .tech-header .heading-display {
-      color: #FFFFFF;
+      color: #0E0E0E;
+    }
+
+    .tech-header .heading-display em {
+      color: #9E7D3B;
+      font-style: italic;
     }
 
     .tech-header .lead-paragraph {
-      color: #A3A099;
-      max-width: 660px;
+      color: #55524B;
+      max-width: 680px;
     }
 
     /* Interactive Tech Console Layout */
@@ -1966,15 +1951,14 @@
       align-items: flex-start;
       gap: 18px;
       padding: 22px 24px;
-      background: rgba(22, 22, 24, 0.7);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: #FFFFFF;
+      border: 1px solid rgba(20, 20, 20, 0.08);
       border-radius: var(--radius-md);
       cursor: pointer;
       text-align: left;
       transition: var(--transition);
       position: relative;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
     }
 
     .tech-nav-card::before {
@@ -1983,72 +1967,73 @@
       left: 0;
       top: 0;
       bottom: 0;
-      width: 3px;
+      width: 4px;
       background: transparent;
       border-radius: 4px 0 0 4px;
       transition: var(--transition);
     }
 
     .tech-nav-card:hover {
-      background: rgba(30, 30, 34, 0.85);
-      border-color: rgba(197, 160, 89, 0.3);
+      background: #FDFCF9;
+      border-color: #9E7D3B;
       transform: translateX(4px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
     }
 
     .tech-nav-card.active {
-      background: rgba(35, 34, 32, 0.95);
-      border-color: var(--gold);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+      background: #FFFFFF;
+      border-color: #9E7D3B;
+      box-shadow: 0 10px 30px rgba(197, 160, 89, 0.16);
     }
 
     .tech-nav-card.active::before {
-      background: var(--gold);
+      background: #9E7D3B;
     }
 
     .tech-nav-icon {
       width: 44px;
       height: 44px;
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(197, 160, 89, 0.12);
+      border: 1px solid rgba(197, 160, 89, 0.25);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 18px;
-      color: #C5A059;
+      color: #9E7D3B;
       flex-shrink: 0;
       transition: var(--transition);
     }
 
     .tech-nav-card.active .tech-nav-icon {
-      background: var(--gold);
-      color: #0B0B0C;
+      background: #9E7D3B;
+      color: #FFFFFF;
     }
 
     .tech-nav-meta h4 {
       font-size: 16px;
       font-weight: 600;
-      color: #FFFFFF;
+      color: #0E0E0E;
       margin-bottom: 4px;
       letter-spacing: -0.01em;
     }
 
     .tech-nav-meta span {
       font-size: 12px;
-      color: #8E8B82;
+      color: #78756F;
       text-transform: uppercase;
       letter-spacing: 0.08em;
     }
 
     /* Right Display Stage */
     .tech-stage {
-      background: #141416;
-      border: 1px solid rgba(197, 160, 89, 0.25);
+      background: #FFFFFF;
+      border: 1px solid rgba(20, 20, 20, 0.08);
       border-radius: var(--radius-lg);
       padding: 40px;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.04);
     }
 
     @media (max-width: 768px) {
@@ -2077,7 +2062,7 @@
       justify-content: space-between;
       margin-bottom: 24px;
       padding-bottom: 20px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(20, 20, 20, 0.08);
       flex-wrap: wrap;
       gap: 14px;
     }
@@ -2088,9 +2073,9 @@
       gap: 8px;
       padding: 6px 14px;
       border-radius: 30px;
-      background: rgba(197, 160, 89, 0.15);
-      border: 1px solid rgba(197, 160, 89, 0.4);
-      color: var(--gold-light);
+      background: rgba(197, 160, 89, 0.12);
+      border: 1px solid rgba(197, 160, 89, 0.35);
+      color: #8A6B29;
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.12em;
@@ -2101,8 +2086,9 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 12px;
-      color: #6EE7B7;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #059669;
     }
 
     .tech-status-indicator span {
@@ -2110,14 +2096,14 @@
       height: 8px;
       border-radius: 50%;
       background: #10B981;
-      box-shadow: 0 0 10px #10B981;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.4);
     }
 
     .tech-pane-title {
       font-family: 'Cormorant Garamond', 'Times New Roman', Garamond, Georgia, serif;
       font-size: clamp(2rem, 3.2vw, 2.7rem);
-      font-weight: 400;
-      color: #FFFFFF;
+      font-weight: 500;
+      color: #0E0E0E;
       line-height: 1.22;
       margin-bottom: 16px;
     }
@@ -2125,20 +2111,20 @@
     .tech-pane-desc {
       font-size: 15px;
       line-height: 1.75;
-      color: #B4B1AA;
+      color: #55524B;
       margin-bottom: 30px;
       max-width: 680px;
     }
 
     /* High-Tech Interactive UI Mockup Card inside Stage */
     .tech-ui-mockup {
-      background: #09090A;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: #F8F6F1;
+      border: 1px solid rgba(20, 20, 20, 0.08);
       border-radius: var(--radius-md);
       padding: 24px;
-      font-family: 'Plus Jakarta Sans', monospace;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       margin-bottom: 28px;
-      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.8);
+      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.03);
     }
 
     .tech-mockup-header {
@@ -2147,9 +2133,10 @@
       justify-content: space-between;
       padding-bottom: 14px;
       margin-bottom: 18px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(20, 20, 20, 0.08);
       font-size: 12px;
-      color: #8E8B82;
+      font-weight: 600;
+      color: #55524B;
       flex-wrap: wrap;
       gap: 10px;
     }
@@ -2178,9 +2165,9 @@
     .tech-data-table th {
       text-align: left;
       padding: 10px 12px;
-      color: #71717A;
-      font-weight: 600;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: #66635C;
+      font-weight: 700;
+      border-bottom: 1px solid rgba(20, 20, 20, 0.08);
       text-transform: uppercase;
       font-size: 11px;
       letter-spacing: 0.08em;
@@ -2188,8 +2175,8 @@
 
     .tech-data-table td {
       padding: 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-      color: #E4E4E7;
+      border-bottom: 1px solid rgba(20, 20, 20, 0.05);
+      color: #22201C;
     }
 
     .badge-locked {
@@ -2198,8 +2185,8 @@
       gap: 6px;
       padding: 3px 8px;
       border-radius: 4px;
-      background: rgba(16, 185, 129, 0.15);
-      color: #34D399;
+      background: rgba(16, 185, 129, 0.12);
+      color: #059669;
       font-size: 11px;
       font-weight: 600;
     }
@@ -2211,7 +2198,7 @@
       padding: 3px 8px;
       border-radius: 4px;
       background: rgba(197, 160, 89, 0.18);
-      color: #E5C383;
+      color: #8A6B29;
       font-size: 11px;
       font-weight: 600;
     }
@@ -2229,11 +2216,11 @@
       align-items: flex-start;
       gap: 12px;
       font-size: 14px;
-      color: #D4D4D8;
+      color: #38352F;
     }
 
     .tech-bullet-item i {
-      color: var(--gold);
+      color: #9E7D3B;
       margin-top: 4px;
       font-size: 14px;
     }
@@ -2261,25 +2248,24 @@
     }
 
     .tech-adv-card {
-      background: rgba(22, 22, 24, 0.7);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: #FFFFFF;
+      border: 1px solid rgba(20, 20, 20, 0.08);
       border-radius: var(--radius-md);
       padding: 28px 24px;
       transition: var(--transition);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.02);
     }
 
     .tech-adv-card:hover {
-      border-color: rgba(197, 160, 89, 0.4);
+      border-color: #9E7D3B;
       transform: translateY(-4px);
-      background: rgba(28, 28, 32, 0.85);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.05);
     }
 
     .tech-adv-num {
       font-family: 'Cormorant Garamond', 'Times New Roman', Garamond, Georgia, serif;
       font-size: 32px;
-      color: var(--gold);
+      color: #9E7D3B;
       font-weight: 600;
       margin-bottom: 12px;
       line-height: 1;
@@ -2288,13 +2274,13 @@
     .tech-adv-title {
       font-size: 16px;
       font-weight: 600;
-      color: #FFFFFF;
+      color: #0E0E0E;
       margin-bottom: 10px;
     }
 
     .tech-adv-desc {
       font-size: 13.5px;
-      color: #9CA3AF;
+      color: #66635C;
       line-height: 1.6;
     }
 
@@ -2660,7 +2646,7 @@
             <i class="fa-solid fa-arrow-right"></i>
           </button>
           <a href="#technology" class="btn btn-outline">
-            <span>Explore Construct-O-Genie™</span>
+            <span>Explore Tech Advantage</span>
             <i class="fa-solid fa-microchip"></i>
           </a>
         </div>
@@ -2947,21 +2933,20 @@
 
 
   <!-- =====================================================
-       PROPRIETARY TECHNOLOGY: CONSTRUCT-O-GENIE™ D&B OS
+       SMART TECHNOLOGY ADVANTAGE: TURNKEY D&B INTELLIGENCE
   ===================================================== -->
   <section id="technology">
-    <div class="tech-glow-orb"></div>
     <div class="container">
       <div class="tech-header">
         <div class="section-tag">
-          Proprietary Commercial D&B Operating System
+          Smart Turnkey D&amp;B Intelligence
         </div>
         <h2 class="heading-display">
-          Algorithmic Precision.<br />
-          Powered by <em>Construct-O-Genie™.</em>
+          Smarter Planning. Total Visibility.<br />
+          Faster <em>Turnkey Delivery.</em>
         </h2>
         <p class="lead-paragraph">
-          Traditional commercial fit-outs are plagued by drawing-to-site disconnects, unapproved vendor variations, and opaque site progress. Boss Interiors operates on Construct-O-Genie™ — our in-house enterprise OS that connects BIM architectural models, live BOQ budgets, and on-site mobile telemetry into one unified command center.
+          Traditional commercial fit-outs suffer from fragmented communication, unapproved variation costs, and unpredictable site delays. At Boss Interiors, we integrate proprietary digital project intelligence into every square foot — connecting 3D BIM models, itemized BOQ financials, and live mobile telemetry into one transparent client experience.
         </p>
       </div>
 
@@ -2974,8 +2959,8 @@
               <i class="fa-solid fa-layer-group"></i>
             </div>
             <div class="tech-nav-meta">
-              <h4>Drawing-to-BOQ Lock</h4>
-              <span>GFC Revisions &amp; Budget Spine</span>
+              <h4>Smart BOQ &amp; Budget Control</h4>
+              <span>Itemized Cost Locking &amp; Drawing Sync</span>
             </div>
           </button>
 
@@ -2984,8 +2969,8 @@
               <i class="fa-solid fa-chart-line"></i>
             </div>
             <div class="tech-nav-meta">
-              <h4>Command Centre &amp; S-Curves</h4>
-              <span>Live Multi-Site Telemetry</span>
+              <h4>Real-Time Progress &amp; S-Curves</h4>
+              <span>Live Multi-Site Velocity</span>
             </div>
           </button>
 
@@ -2994,8 +2979,8 @@
               <i class="fa-solid fa-mobile-screen-button"></i>
             </div>
             <div class="tech-nav-meta">
-              <h4>Mobile Field Telemetry</h4>
-              <span>Digital DPR &amp; Joint Sign-Offs</span>
+              <h4>Mobile Field Telemetry &amp; DPR</h4>
+              <span>Digital Daily Logs &amp; Joint Sign-Offs</span>
             </div>
           </button>
 
@@ -3004,27 +2989,27 @@
               <i class="fa-solid fa-shield-halved"></i>
             </div>
             <div class="tech-nav-meta">
-              <h4>3-Way Procurement Engine</h4>
-              <span>Zero Duplicate Invoicing</span>
+              <h4>Procurement &amp; 3-Way Audit</h4>
+              <span>Zero Billing Discrepancies</span>
             </div>
           </button>
         </div>
 
         <!-- Stage Display Panes -->
         <div class="tech-stage">
-          <!-- Pane 1: Drawing-to-BOQ Financial Lock -->
+          <!-- Pane 1: Smart BOQ & Budget Control -->
           <div class="tech-pane active" id="pane-tab-boq" role="tabpanel">
             <div class="tech-pane-top">
               <span class="tech-badge">
-                <i class="fa-solid fa-code-compare"></i> Module 01: Financial Locking
+                <i class="fa-solid fa-code-compare"></i> Module 01: Budget Protection
               </span>
               <div class="tech-status-indicator">
                 <span></span> GFC Version Locked: REV-04.2
               </div>
             </div>
-            <h3 class="tech-pane-title">Accurate Estimation Linked Directly to Your BOQ.</h3>
+            <h3 class="tech-pane-title">Predictable Budgets Linked Directly to Approved Drawings.</h3>
             <p class="tech-pane-desc">
-              Every architectural drawing revision is dynamically mapped to trade packages and material takeoffs. Purchase orders are programmatically locked against approved budget lines, eliminating unexpected cost escalations before mobilization.
+              Every architectural drawing revision is dynamically mapped to trade packages and material takeoffs. Purchase orders are locked against approved budget lines, making unexpected cost escalations and scope creep structurally impossible before site work begins.
             </p>
 
             <!-- High-Tech Mockup -->
@@ -3033,8 +3018,8 @@
                 <div class="tech-mockup-dots">
                   <span></span><span></span><span></span>
                 </div>
-                <div>PROJECT: HORIZON-04 &nbsp;|&nbsp; GFC DIFF: REV-04.2 vs REV-03.0</div>
-                <div class="badge-locked"><i class="fa-solid fa-lock"></i> BOQ LOCKED</div>
+                <div>PROJECT: ENTERPRISE HQ &nbsp;|&nbsp; DRAWING DIFF: REV-04.2 vs REV-03.0</div>
+                <div class="badge-locked"><i class="fa-solid fa-lock"></i> 100% BUDGET LOCKED</div>
               </div>
               <table class="tech-data-table">
                 <thead>
@@ -3048,21 +3033,21 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td style="color:#C5A059; font-weight:600;">BOQ-04.01.A</td>
+                    <td style="color:#9E7D3B; font-weight:600;">BOQ-04.01.A</td>
                     <td>Acoustic Wall Panelling (Fluted Oak Veneer)</td>
                     <td>480 SQ.M</td>
                     <td>₹5,450</td>
-                    <td><span class="badge-locked"><i class="fa-solid fa-check"></i> 100% GFC Sync</span></td>
+                    <td><span class="badge-locked"><i class="fa-solid fa-check"></i> 100% Drawing Sync</span></td>
                   </tr>
                   <tr>
-                    <td style="color:#C5A059; font-weight:600;">BOQ-02.04.C</td>
+                    <td style="color:#9E7D3B; font-weight:600;">BOQ-02.04.C</td>
                     <td>Slim Double Glazed Acoustic Glass (DORMA)</td>
                     <td>310 SQ.M</td>
                     <td>₹8,900</td>
-                    <td><span class="badge-locked"><i class="fa-solid fa-check"></i> PO Budget Bound</span></td>
+                    <td><span class="badge-locked"><i class="fa-solid fa-check"></i> Budget Line Bound</span></td>
                   </tr>
                   <tr>
-                    <td style="color:#C5A059; font-weight:600;">BOQ-06.12.B</td>
+                    <td style="color:#9E7D3B; font-weight:600;">BOQ-06.12.B</td>
                     <td>Low-Smoke Zero-Halogen Electrical Risers</td>
                     <td>1,240 R.M</td>
                     <td>₹1,250</td>
@@ -3084,24 +3069,24 @@
             </div>
 
             <button type="button" class="btn btn-gold start-project-trigger" data-typology="Corporate Office">
-              <span>Request BOQ Walkthrough</span>
+              <span>Request a BOQ Walkthrough</span>
               <i class="fa-solid fa-arrow-right"></i>
             </button>
           </div>
 
-          <!-- Pane 2: Multi-Site Executive Command Centre -->
+          <!-- Pane 2: Real-Time Progress & S-Curves -->
           <div class="tech-pane" id="pane-tab-control" role="tabpanel">
             <div class="tech-pane-top">
               <span class="tech-badge">
-                <i class="fa-solid fa-chart-pie"></i> Module 02: Portfolio Command
+                <i class="fa-solid fa-chart-pie"></i> Module 02: Portfolio Oversight
               </span>
               <div class="tech-status-indicator">
                 <span></span> Portfolio Health: 99.4% On Schedule
               </div>
             </div>
-            <h3 class="tech-pane-title">Real-Time Progress &amp; Cost Tracking Across All Sites.</h3>
+            <h3 class="tech-pane-title">Live Velocity &amp; Milestone Tracking Across All Sites.</h3>
             <p class="tech-pane-desc">
-              Designed for enterprise CXOs, Commercial Directors, and Facility Heads. Monitor actual site physical velocity against planned baseline S-curves, track cash-flow disbursements, and preempt risks before handover dates are impacted.
+              Designed for enterprise founders, CXOs, and Facility Directors. Monitor actual physical site velocity against planned baseline S-curves, review cash-flow disbursements, and preempt risks weeks before completion dates are impacted.
             </p>
 
             <div class="tech-ui-mockup">
@@ -3109,7 +3094,7 @@
                 <div class="tech-mockup-dots">
                   <span></span><span></span><span></span>
                 </div>
-                <div>EXECUTIVE PORTFOLIO OVERSIGHT &nbsp;|&nbsp; 4 ACTIVE COMMISSIONS</div>
+                <div>EXECUTIVE PORTFOLIO OVERSIGHT &nbsp;|&nbsp; MULTI-SITE EXECUTION</div>
                 <div class="badge-locked"><i class="fa-solid fa-bolt"></i> ZERO MILESTONE OVERRUN</div>
               </div>
               <table class="tech-data-table">
@@ -3124,24 +3109,24 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td style="color:#FFFFFF; font-weight:600;">Horizon Workspace HQ</td>
+                    <td style="font-weight:600;">Corporate Office HQ</td>
                     <td>DLF Cyber City, GGN</td>
                     <td>42,500 sq.ft</td>
-                    <td style="color:#34D399; font-weight:600;">67% (Ahead +3 Days)</td>
+                    <td style="color:#059669; font-weight:600;">67% (Ahead +3 Days)</td>
                     <td><span class="badge-locked">Healthy</span></td>
                   </tr>
                   <tr>
-                    <td style="color:#FFFFFF; font-weight:600;">Starlight Fintech Hub</td>
+                    <td style="font-weight:600;">Fintech Innovation Hub</td>
                     <td>BKC, Mumbai</td>
                     <td>68,000 sq.ft</td>
-                    <td style="color:#34D399; font-weight:600;">84% (Finishing Stage)</td>
+                    <td style="color:#059669; font-weight:600;">84% (Finishing Stage)</td>
                     <td><span class="badge-locked">Healthy</span></td>
                   </tr>
                   <tr>
-                    <td style="color:#FFFFFF; font-weight:600;">Aura Biotech R&amp;D Facility</td>
+                    <td style="font-weight:600;">Biotech R&amp;D Facility</td>
                     <td>Whitefield, BLR</td>
                     <td>35,000 sq.ft</td>
-                    <td style="color:#E5C383; font-weight:600;">42% (MEP Rough-in)</td>
+                    <td style="color:#8A6B29; font-weight:600;">42% (MEP Rough-in)</td>
                     <td><span class="badge-diff">Audit Scheduled</span></td>
                   </tr>
                 </tbody>
@@ -3160,16 +3145,16 @@
             </div>
 
             <button type="button" class="btn btn-gold start-project-trigger" data-typology="Corporate Office">
-              <span>Schedule Command Center Demo</span>
+              <span>Schedule a Progress Tracking Demo</span>
               <i class="fa-solid fa-arrow-right"></i>
             </button>
           </div>
 
-          <!-- Pane 3: Field-to-Cloud Mobile Site Sync -->
+          <!-- Pane 3: Mobile Field Telemetry & DPR -->
           <div class="tech-pane" id="pane-tab-field" role="tabpanel">
             <div class="tech-pane-top">
               <span class="tech-badge">
-                <i class="fa-solid fa-mobile-screen"></i> Module 03: Field Telemetry
+                <i class="fa-solid fa-mobile-screen"></i> Module 03: Field Operations
               </span>
               <div class="tech-status-indicator">
                 <span></span> Field Supervisors Online: 18 Sites Active
@@ -3177,7 +3162,7 @@
             </div>
             <h3 class="tech-pane-title">Digital Daily Progress Reports &amp; Joint Measurements.</h3>
             <p class="tech-pane-desc">
-              Equip our in-house site engineers with our native mobile application. Log trade-wise manpower strength, record material gate receipts (GRN), pin geo-tagged photographs to 2D CAD layouts, and execute client-verified Joint Measurement Records (JMR).
+              Our on-site project engineers log daily skilled manpower strength, record material gate receipts (GRN), pin geo-tagged photographs directly to 2D CAD layouts, and execute client-verified Joint Measurement Records (JMR) directly from the field.
             </p>
 
             <div class="tech-ui-mockup">
@@ -3185,7 +3170,7 @@
                 <div class="tech-mockup-dots">
                   <span></span><span></span><span></span>
                 </div>
-                <div>MOBILE DPR LOG: SITE #COG-26041 &nbsp;|&nbsp; TODAY'S SITE TELEMETRY</div>
+                <div>MOBILE SITE TELEMETRY &nbsp;|&nbsp; TODAY'S SITE PROGRESS LOG</div>
                 <div class="badge-locked"><i class="fa-solid fa-circle-check"></i> JMR SIGNED</div>
               </div>
               <table class="tech-data-table">
@@ -3237,11 +3222,11 @@
             </button>
           </div>
 
-          <!-- Pane 4: Automated 3-Way Procurement Engine -->
+          <!-- Pane 4: Procurement & 3-Way Audit -->
           <div class="tech-pane" id="pane-tab-procure" role="tabpanel">
             <div class="tech-pane-top">
               <span class="tech-badge">
-                <i class="fa-solid fa-receipt"></i> Module 04: Procurement Engine
+                <i class="fa-solid fa-receipt"></i> Module 04: Fiscal Governance
               </span>
               <div class="tech-status-indicator">
                 <span></span> Audit Engine: Active Reconciliation
@@ -3249,7 +3234,7 @@
             </div>
             <h3 class="tech-pane-title">Automated 3-Way Reconciliation &amp; Zero Duplicate Invoicing.</h3>
             <p class="tech-pane-desc">
-              Protecting client capital requires military-grade fiscal governance. Construct-O-Genie™ runs automated 3-way matching between Purchase Orders, Site Gate Receipts (GRN), and Vendor Invoices — making duplicate bills or phantom supplies structurally impossible.
+              Protecting corporate capital requires strict fiscal governance. Our enterprise system runs automated 3-way matching between Purchase Orders, Site Gate Receipts (GRN), and Vendor Tax Invoices — making duplicate bills or unauthorized trade claims structurally impossible.
             </p>
 
             <div class="tech-ui-mockup">
@@ -3257,14 +3242,14 @@
                 <div class="tech-mockup-dots">
                   <span></span><span></span><span></span>
                 </div>
-                <div>3-WAY RECONCILIATION ENGINE &nbsp;|&nbsp; VENDOR PACKAGE: HVAC &amp; MEP</div>
+                <div>3-WAY RECONCILIATION ENGINE &nbsp;|&nbsp; TRADE PACKAGE: HVAC &amp; MEP</div>
                 <div class="badge-locked"><i class="fa-solid fa-shield-check"></i> AUDIT PASSED</div>
               </div>
               <table class="tech-data-table">
                 <thead>
                   <tr>
                     <th>Verification Stage</th>
-                    <th>Document ID</th>
+                    <th>Document Reference</th>
                     <th>Reconciled Amount</th>
                     <th>Discrepancy</th>
                   </tr>
@@ -3272,7 +3257,7 @@
                 <tbody>
                   <tr>
                     <td>1. Approved PO</td>
-                    <td>PO-COG-MEP-0182</td>
+                    <td>PO-MEP-0182</td>
                     <td>₹34,50,000</td>
                     <td><span class="badge-locked">₹0.00 Variance</span></td>
                   </tr>
@@ -3325,7 +3310,7 @@
           <div class="tech-adv-num">02</div>
           <h3 class="tech-adv-title">Zero Financial Surprises</h3>
           <p class="tech-adv-desc">
-            Fixed-rate contractual commitment backed by algorithmic BOQ estimation. Unapproved variation bills are structurally impossible.
+            Fixed-rate contractual commitment backed by itemized BOQ estimation. Unapproved variation bills are structurally impossible.
           </p>
         </div>
 
@@ -4326,7 +4311,7 @@
     }
 
     /* =====================================================
-       CONSTRUCT-O-GENIE™ INTERACTIVE TECH CONSOLE TABS
+       SMART TECH CONSOLE INTERACTIVE TABS
     ===================================================== */
     const techCards = document.querySelectorAll('.tech-nav-card');
     const techPanes = document.querySelectorAll('.tech-pane');
@@ -4559,7 +4544,7 @@
 
           <label class="modal-checkbox-row">
             <input type="checkbox" name="demo_requested" checked />
-            <span>Include a live Construct-O-Genie™ ERP &amp; BOQ demonstration with my proposal.</span>
+            <span>Include digital project tracking &amp; BOQ walkthrough with my proposal.</span>
           </label>
 
           <div class="modal-submit-row">
