@@ -1,0 +1,13 @@
+﻿{
+  name: boss-interiors-website,
+  version: 1.0.0,
+  description: Boss Interiors Pvt Ltd - Premier Commercial Interior Design & Build Firm Website,
+  main: server.js,
+  scripts: {
+    start: node server.js,
+    serve: npx serve .
+  },
+  keywords: [commercial-interior, design-and-build, corporate-fitout],
+  author: Boss Interiors Pvt Ltd,
+  license: UNLICENSED
+}
