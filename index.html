@@ -1885,24 +1885,25 @@
     }
 
     /* =====================================================
-       SMART TECHNOLOGY ADVANTAGE (BRIGHT & LUMINOUS)
+       SMART TECHNOLOGY SECTION (BUILDTRIX STYLE, BRIGHT & BESPOKE)
     ===================================================== */
     #technology {
       padding: 120px 0;
       background: #FBF9F5;
       color: #141414;
       position: relative;
-      overflow: hidden;
-      border-top: 1px solid rgba(20, 20, 20, 0.06);
-      border-bottom: 1px solid rgba(20, 20, 20, 0.06);
     }
 
     .tech-header {
-      margin-bottom: 56px;
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto 60px;
     }
 
     .tech-header .section-tag {
+      justify-content: center;
       color: #9E7D3B;
+      margin-bottom: 16px;
     }
 
     .tech-header .section-tag::before {
@@ -1911,6 +1912,7 @@
 
     .tech-header .heading-display {
       color: #0E0E0E;
+      margin-bottom: 20px;
     }
 
     .tech-header .heading-display em {
@@ -1920,370 +1922,267 @@
 
     .tech-header .lead-paragraph {
       color: #55524B;
-      max-width: 680px;
+      margin: 0 auto;
+      font-size: 1.08rem;
     }
 
-    /* Interactive Tech Console Layout */
-    .tech-console-wrapper {
-      display: grid;
-      grid-template-columns: 380px 1fr;
-      gap: 36px;
-      margin-bottom: 56px;
-      position: relative;
-      z-index: 2;
+    .tech-subheading-wrap {
+      text-align: center;
+      margin: 50px 0 32px;
     }
 
-    @media (max-width: 1024px) {
-      .tech-console-wrapper {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* Left Nav Modules */
-    .tech-nav-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .tech-nav-card {
-      display: flex;
-      align-items: flex-start;
-      gap: 18px;
-      padding: 22px 24px;
-      background: #FFFFFF;
-      border: 1px solid rgba(20, 20, 20, 0.08);
-      border-radius: var(--radius-md);
-      cursor: pointer;
-      text-align: left;
-      transition: var(--transition);
-      position: relative;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.02);
-    }
-
-    .tech-nav-card::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 4px;
-      background: transparent;
-      border-radius: 4px 0 0 4px;
-      transition: var(--transition);
-    }
-
-    .tech-nav-card:hover {
-      background: #FDFCF9;
-      border-color: #9E7D3B;
-      transform: translateX(4px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
-    }
-
-    .tech-nav-card.active {
-      background: #FFFFFF;
-      border-color: #9E7D3B;
-      box-shadow: 0 10px 30px rgba(197, 160, 89, 0.16);
-    }
-
-    .tech-nav-card.active::before {
-      background: #9E7D3B;
-    }
-
-    .tech-nav-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 8px;
-      background: rgba(197, 160, 89, 0.12);
-      border: 1px solid rgba(197, 160, 89, 0.25);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      color: #9E7D3B;
-      flex-shrink: 0;
-      transition: var(--transition);
-    }
-
-    .tech-nav-card.active .tech-nav-icon {
-      background: #9E7D3B;
-      color: #FFFFFF;
-    }
-
-    .tech-nav-meta h4 {
-      font-size: 16px;
-      font-weight: 600;
-      color: #0E0E0E;
-      margin-bottom: 4px;
-      letter-spacing: -0.01em;
-    }
-
-    .tech-nav-meta span {
-      font-size: 12px;
-      color: #78756F;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-
-    /* Right Display Stage */
-    .tech-stage {
-      background: #FFFFFF;
-      border: 1px solid rgba(20, 20, 20, 0.08);
-      border-radius: var(--radius-lg);
-      padding: 40px;
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.04);
-    }
-
-    @media (max-width: 768px) {
-      .tech-stage {
-        padding: 24px 18px;
-      }
-    }
-
-    .tech-pane {
-      display: none;
-      animation: fadeInTech 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .tech-pane.active {
-      display: block;
-    }
-
-    @keyframes fadeInTech {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .tech-pane-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 24px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid rgba(20, 20, 20, 0.08);
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .tech-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 30px;
-      background: rgba(197, 160, 89, 0.12);
-      border: 1px solid rgba(197, 160, 89, 0.35);
-      color: #8A6B29;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-
-    .tech-status-indicator {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: #059669;
-    }
-
-    .tech-status-indicator span {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #10B981;
-      box-shadow: 0 0 10px rgba(16, 185, 129, 0.4);
-    }
-
-    .tech-pane-title {
+    .tech-subheading {
       font-family: 'Cormorant Garamond', 'Times New Roman', Garamond, Georgia, serif;
-      font-size: clamp(2rem, 3.2vw, 2.7rem);
+      font-size: clamp(2rem, 2.6vw, 2.5rem);
       font-weight: 500;
       color: #0E0E0E;
-      line-height: 1.22;
-      margin-bottom: 16px;
+      margin-bottom: 8px;
     }
 
-    .tech-pane-desc {
-      font-size: 15px;
-      line-height: 1.75;
-      color: #55524B;
-      margin-bottom: 30px;
-      max-width: 680px;
-    }
-
-    /* High-Tech Interactive UI Mockup Card inside Stage */
-    .tech-ui-mockup {
-      background: #F8F6F1;
-      border: 1px solid rgba(20, 20, 20, 0.08);
-      border-radius: var(--radius-md);
-      padding: 24px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      margin-bottom: 28px;
-      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.03);
-    }
-
-    .tech-mockup-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 14px;
-      margin-bottom: 18px;
-      border-bottom: 1px solid rgba(20, 20, 20, 0.08);
-      font-size: 12px;
-      font-weight: 600;
-      color: #55524B;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .tech-mockup-dots {
-      display: flex;
-      gap: 6px;
-    }
-
-    .tech-mockup-dots span {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      display: inline-block;
-    }
-    .tech-mockup-dots span:nth-child(1) { background: #EF4444; }
-    .tech-mockup-dots span:nth-child(2) { background: #F59E0B; }
-    .tech-mockup-dots span:nth-child(3) { background: #10B981; }
-
-    .tech-data-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-
-    .tech-data-table th {
-      text-align: left;
-      padding: 10px 12px;
+    .tech-subheading-desc {
+      font-size: 14.5px;
       color: #66635C;
-      font-weight: 700;
-      border-bottom: 1px solid rgba(20, 20, 20, 0.08);
-      text-transform: uppercase;
-      font-size: 11px;
-      letter-spacing: 0.08em;
+      max-width: 620px;
+      margin: 0 auto;
     }
 
-    .tech-data-table td {
-      padding: 12px;
-      border-bottom: 1px solid rgba(20, 20, 20, 0.05);
-      color: #22201C;
-    }
-
-    .badge-locked {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 3px 8px;
-      border-radius: 4px;
-      background: rgba(16, 185, 129, 0.12);
-      color: #059669;
-      font-size: 11px;
-      font-weight: 600;
-    }
-
-    .badge-diff {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 3px 8px;
-      border-radius: 4px;
-      background: rgba(197, 160, 89, 0.18);
-      color: #8A6B29;
-      font-size: 11px;
-      font-weight: 600;
-    }
-
-    /* Stage Key Highlights */
-    .tech-bullets {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-      margin-bottom: 32px;
-    }
-
-    .tech-bullet-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      font-size: 14px;
-      color: #38352F;
-    }
-
-    .tech-bullet-item i {
-      color: #9E7D3B;
-      margin-top: 4px;
-      font-size: 14px;
-    }
-
-    /* 4-Pillar Advantage Bar */
-    .tech-advantage-grid {
+    /* Why Technology Matters - 4 Pillared Grid */
+    .tech-why-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 24px;
-      margin-top: 60px;
-      position: relative;
-      z-index: 2;
+      margin-bottom: 70px;
     }
 
     @media (max-width: 1024px) {
-      .tech-advantage-grid {
+      .tech-why-grid {
         grid-template-columns: repeat(2, 1fr);
       }
     }
 
     @media (max-width: 640px) {
-      .tech-advantage-grid {
+      .tech-why-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    .tech-adv-card {
+    .tech-why-card {
       background: #FFFFFF;
       border: 1px solid rgba(20, 20, 20, 0.08);
       border-radius: var(--radius-md);
-      padding: 28px 24px;
+      padding: 32px 26px;
       transition: var(--transition);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.02);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.02);
+      display: flex;
+      flex-direction: column;
     }
 
-    .tech-adv-card:hover {
+    .tech-why-card:hover {
       border-color: #9E7D3B;
       transform: translateY(-4px);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.05);
+      box-shadow: 0 16px 36px rgba(197, 160, 89, 0.12);
     }
 
-    .tech-adv-num {
-      font-family: 'Cormorant Garamond', 'Times New Roman', Garamond, Georgia, serif;
-      font-size: 32px;
+    .tech-why-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      background: rgba(197, 160, 89, 0.12);
+      border: 1px solid rgba(197, 160, 89, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
       color: #9E7D3B;
-      font-weight: 600;
-      margin-bottom: 12px;
-      line-height: 1;
+      margin-bottom: 22px;
+      transition: var(--transition);
     }
 
-    .tech-adv-title {
+    .tech-why-card:hover .tech-why-icon {
+      background: #9E7D3B;
+      color: #FFFFFF;
+    }
+
+    .tech-why-card h4 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #0E0E0E;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+
+    .tech-why-card p {
+      font-size: 14px;
+      line-height: 1.7;
+      color: #66635C;
+    }
+
+    /* Digital Capabilities - 6 Card Grid */
+    .tech-capabilities-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-bottom: 70px;
+    }
+
+    @media (max-width: 1024px) {
+      .tech-capabilities-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .tech-capabilities-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tech-cap-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(20, 20, 20, 0.08);
+      border-radius: var(--radius-md);
+      padding: 34px 28px;
+      transition: var(--transition);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+      position: relative;
+    }
+
+    .tech-cap-card:hover {
+      border-color: #9E7D3B;
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.06);
+    }
+
+    .tech-cap-badge {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #9E7D3B;
+      background: rgba(197, 160, 89, 0.12);
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    .tech-cap-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      background: rgba(197, 160, 89, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: #9E7D3B;
+      margin-bottom: 20px;
+    }
+
+    .tech-cap-card h4 {
+      font-size: 19px;
+      font-weight: 600;
+      color: #0E0E0E;
+      margin-bottom: 12px;
+    }
+
+    .tech-cap-card p {
+      font-size: 14px;
+      line-height: 1.7;
+      color: #66635C;
+    }
+
+    /* The Advantage - 6 Grid */
+    .tech-advantage-wrapper {
+      background: #FFFFFF;
+      border: 1px solid rgba(20, 20, 20, 0.08);
+      border-radius: var(--radius-lg);
+      padding: 56px 48px;
+      box-shadow: 0 16px 50px rgba(0, 0, 0, 0.03);
+    }
+
+    @media (max-width: 768px) {
+      .tech-advantage-wrapper {
+        padding: 36px 20px;
+      }
+    }
+
+    .tech-adv-grid-6 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px 28px;
+      margin-top: 36px;
+      text-align: left;
+    }
+
+    @media (max-width: 900px) {
+      .tech-adv-grid-6 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .tech-adv-grid-6 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tech-adv-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .tech-adv-item-num {
+      font-family: 'Cormorant Garamond', 'Times New Roman', Garamond, Georgia, serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: #9E7D3B;
+      line-height: 1;
+      flex-shrink: 0;
+      width: 32px;
+    }
+
+    .tech-adv-item-content h5 {
       font-size: 16px;
       font-weight: 600;
       color: #0E0E0E;
-      margin-bottom: 10px;
+      margin-bottom: 6px;
     }
 
-    .tech-adv-desc {
+    .tech-adv-item-content p {
       font-size: 13.5px;
-      color: #66635C;
       line-height: 1.6;
+      color: #66635C;
     }
 
+    .tech-cta-box {
+      margin-top: 48px;
+      padding-top: 36px;
+      border-top: 1px solid rgba(20, 20, 20, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      text-align: left;
+    }
+
+    .tech-cta-box h4 {
+      font-family: 'Cormorant Garamond', 'Times New Roman', Garamond, Georgia, serif;
+      font-size: 26px;
+      font-weight: 500;
+      color: #0E0E0E;
+      margin-bottom: 4px;
+    }
+
+    .tech-cta-box p {
+      font-size: 14px;
+      color: #66635C;
+    }
+
+    
     /* =====================================================
        EXECUTIVE "START YOUR PROJECT" POP-UP MODAL
     ===================================================== */
@@ -2933,401 +2832,221 @@
 
 
   <!-- =====================================================
-       SMART TECHNOLOGY ADVANTAGE: TURNKEY D&B INTELLIGENCE
+       TECHNOLOGY IN DESIGN & BUILD (BUILDTRIX STYLE, BRIGHT & BESPOKE)
   ===================================================== -->
   <section id="technology">
     <div class="container">
+      <!-- Section Header -->
       <div class="tech-header">
         <div class="section-tag">
-          Smart Turnkey D&amp;B Intelligence
+          Technology In Design &amp; Build
         </div>
         <h2 class="heading-display">
-          Smarter Planning. Total Visibility.<br />
+          Smarter Planning. Better Visibility.<br />
           Faster <em>Turnkey Delivery.</em>
         </h2>
         <p class="lead-paragraph">
-          Traditional commercial fit-outs suffer from fragmented communication, unapproved variation costs, and unpredictable site delays. At Boss Interiors, we integrate proprietary digital project intelligence into every square foot — connecting 3D BIM models, itemized BOQ financials, and live mobile telemetry into one transparent client experience.
+          Technology is integrated into every stage of our Design &amp; Build process at Boss Interiors, helping enterprise clients make informed decisions while improving speed, quality, and complete transparency.
         </p>
       </div>
 
-      <!-- Interactive Tech Console -->
-      <div class="tech-console-wrapper">
-        <!-- Module Selector Cards -->
-        <div class="tech-nav-list" role="tablist">
-          <button type="button" class="tech-nav-card active" data-tech-tab="tab-boq" role="tab" aria-selected="true">
-            <div class="tech-nav-icon">
-              <i class="fa-solid fa-layer-group"></i>
-            </div>
-            <div class="tech-nav-meta">
-              <h4>Smart BOQ &amp; Budget Control</h4>
-              <span>Itemized Cost Locking &amp; Drawing Sync</span>
-            </div>
-          </button>
+      <!-- Part 1: Why Technology Matters -->
+      <div class="tech-subheading-wrap">
+        <h3 class="tech-subheading">Why Technology Matters</h3>
+        <p class="tech-subheading-desc">
+          Traditional commercial execution often suffers from fragmented communication, delays, cost overruns, and limited visibility. We combine technology with turnkey management for a predictable delivery experience.
+        </p>
+      </div>
 
-          <button type="button" class="tech-nav-card" data-tech-tab="tab-control" role="tab" aria-selected="false">
-            <div class="tech-nav-icon">
-              <i class="fa-solid fa-chart-line"></i>
-            </div>
-            <div class="tech-nav-meta">
-              <h4>Real-Time Progress &amp; S-Curves</h4>
-              <span>Live Multi-Site Velocity</span>
-            </div>
-          </button>
-
-          <button type="button" class="tech-nav-card" data-tech-tab="tab-field" role="tab" aria-selected="false">
-            <div class="tech-nav-icon">
-              <i class="fa-solid fa-mobile-screen-button"></i>
-            </div>
-            <div class="tech-nav-meta">
-              <h4>Mobile Field Telemetry &amp; DPR</h4>
-              <span>Digital Daily Logs &amp; Joint Sign-Offs</span>
-            </div>
-          </button>
-
-          <button type="button" class="tech-nav-card" data-tech-tab="tab-procure" role="tab" aria-selected="false">
-            <div class="tech-nav-icon">
-              <i class="fa-solid fa-shield-halved"></i>
-            </div>
-            <div class="tech-nav-meta">
-              <h4>Procurement &amp; 3-Way Audit</h4>
-              <span>Zero Billing Discrepancies</span>
-            </div>
-          </button>
+      <div class="tech-why-grid">
+        <div class="tech-why-card">
+          <div class="tech-why-icon">
+            <i class="fa-solid fa-eye"></i>
+          </div>
+          <h4>Real-time Visibility</h4>
+          <p>
+            Track site progress, milestone achievements, and important project updates in real-time from anywhere in the world.
+          </p>
         </div>
 
-        <!-- Stage Display Panes -->
-        <div class="tech-stage">
-          <!-- Pane 1: Smart BOQ & Budget Control -->
-          <div class="tech-pane active" id="pane-tab-boq" role="tabpanel">
-            <div class="tech-pane-top">
-              <span class="tech-badge">
-                <i class="fa-solid fa-code-compare"></i> Module 01: Budget Protection
-              </span>
-              <div class="tech-status-indicator">
-                <span></span> GFC Version Locked: REV-04.2
-              </div>
-            </div>
-            <h3 class="tech-pane-title">Predictable Budgets Linked Directly to Approved Drawings.</h3>
-            <p class="tech-pane-desc">
-              Every architectural drawing revision is dynamically mapped to trade packages and material takeoffs. Purchase orders are locked against approved budget lines, making unexpected cost escalations and scope creep structurally impossible before site work begins.
-            </p>
-
-            <!-- High-Tech Mockup -->
-            <div class="tech-ui-mockup">
-              <div class="tech-mockup-header">
-                <div class="tech-mockup-dots">
-                  <span></span><span></span><span></span>
-                </div>
-                <div>PROJECT: ENTERPRISE HQ &nbsp;|&nbsp; DRAWING DIFF: REV-04.2 vs REV-03.0</div>
-                <div class="badge-locked"><i class="fa-solid fa-lock"></i> 100% BUDGET LOCKED</div>
-              </div>
-              <table class="tech-data-table">
-                <thead>
-                  <tr>
-                    <th>BOQ Code</th>
-                    <th>Specification Package</th>
-                    <th>Qty</th>
-                    <th>Unit Rate</th>
-                    <th>Audit Status</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td style="color:#9E7D3B; font-weight:600;">BOQ-04.01.A</td>
-                    <td>Acoustic Wall Panelling (Fluted Oak Veneer)</td>
-                    <td>480 SQ.M</td>
-                    <td>₹5,450</td>
-                    <td><span class="badge-locked"><i class="fa-solid fa-check"></i> 100% Drawing Sync</span></td>
-                  </tr>
-                  <tr>
-                    <td style="color:#9E7D3B; font-weight:600;">BOQ-02.04.C</td>
-                    <td>Slim Double Glazed Acoustic Glass (DORMA)</td>
-                    <td>310 SQ.M</td>
-                    <td>₹8,900</td>
-                    <td><span class="badge-locked"><i class="fa-solid fa-check"></i> Budget Line Bound</span></td>
-                  </tr>
-                  <tr>
-                    <td style="color:#9E7D3B; font-weight:600;">BOQ-06.12.B</td>
-                    <td>Low-Smoke Zero-Halogen Electrical Risers</td>
-                    <td>1,240 R.M</td>
-                    <td>₹1,250</td>
-                    <td><span class="badge-diff"><i class="fa-solid fa-shield"></i> Verified Takeoff</span></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div class="tech-bullets">
-              <div class="tech-bullet-item">
-                <i class="fa-solid fa-check-double"></i>
-                <span>Automatic tracking of architectural drawing revisions with instant cost impact.</span>
-              </div>
-              <div class="tech-bullet-item">
-                <i class="fa-solid fa-check-double"></i>
-                <span>Strict PO line-item locking preventing site over-ordering &amp; unauthorized trade spend.</span>
-              </div>
-            </div>
-
-            <button type="button" class="btn btn-gold start-project-trigger" data-typology="Corporate Office">
-              <span>Request a BOQ Walkthrough</span>
-              <i class="fa-solid fa-arrow-right"></i>
-            </button>
+        <div class="tech-why-card">
+          <div class="tech-why-icon">
+            <i class="fa-solid fa-comments"></i>
           </div>
+          <h4>Better Collaboration</h4>
+          <p>
+            Centralized digital communication keeps clients, architects, project teams, and specialized vendors completely aligned.
+          </p>
+        </div>
 
-          <!-- Pane 2: Real-Time Progress & S-Curves -->
-          <div class="tech-pane" id="pane-tab-control" role="tabpanel">
-            <div class="tech-pane-top">
-              <span class="tech-badge">
-                <i class="fa-solid fa-chart-pie"></i> Module 02: Portfolio Oversight
-              </span>
-              <div class="tech-status-indicator">
-                <span></span> Portfolio Health: 99.4% On Schedule
-              </div>
-            </div>
-            <h3 class="tech-pane-title">Live Velocity &amp; Milestone Tracking Across All Sites.</h3>
-            <p class="tech-pane-desc">
-              Designed for enterprise founders, CXOs, and Facility Directors. Monitor actual physical site velocity against planned baseline S-curves, review cash-flow disbursements, and preempt risks weeks before completion dates are impacted.
-            </p>
-
-            <div class="tech-ui-mockup">
-              <div class="tech-mockup-header">
-                <div class="tech-mockup-dots">
-                  <span></span><span></span><span></span>
-                </div>
-                <div>EXECUTIVE PORTFOLIO OVERSIGHT &nbsp;|&nbsp; MULTI-SITE EXECUTION</div>
-                <div class="badge-locked"><i class="fa-solid fa-bolt"></i> ZERO MILESTONE OVERRUN</div>
-              </div>
-              <table class="tech-data-table">
-                <thead>
-                  <tr>
-                    <th>Active Commission</th>
-                    <th>Location</th>
-                    <th>Carpet Area</th>
-                    <th>Physical Velocity</th>
-                    <th>Critical Path Health</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td style="font-weight:600;">Corporate Office HQ</td>
-                    <td>DLF Cyber City, GGN</td>
-                    <td>42,500 sq.ft</td>
-                    <td style="color:#059669; font-weight:600;">67% (Ahead +3 Days)</td>
-                    <td><span class="badge-locked">Healthy</span></td>
-                  </tr>
-                  <tr>
-                    <td style="font-weight:600;">Fintech Innovation Hub</td>
-                    <td>BKC, Mumbai</td>
-                    <td>68,000 sq.ft</td>
-                    <td style="color:#059669; font-weight:600;">84% (Finishing Stage)</td>
-                    <td><span class="badge-locked">Healthy</span></td>
-                  </tr>
-                  <tr>
-                    <td style="font-weight:600;">Biotech R&amp;D Facility</td>
-                    <td>Whitefield, BLR</td>
-                    <td>35,000 sq.ft</td>
-                    <td style="color:#8A6B29; font-weight:600;">42% (MEP Rough-in)</td>
-                    <td><span class="badge-diff">Audit Scheduled</span></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div class="tech-bullets">
-              <div class="tech-bullet-item">
-                <i class="fa-solid fa-check-double"></i>
-                <span>Automated S-curve tracking with proactive critical-path delay forecasting.</span>
-              </div>
-              <div class="tech-bullet-item">
-                <i class="fa-solid fa-check-double"></i>
-                <span>Role-based access permissions for Project Directors, Quantity Surveyors &amp; Clients.</span>
-              </div>
-            </div>
-
-            <button type="button" class="btn btn-gold start-project-trigger" data-typology="Corporate Office">
-              <span>Schedule a Progress Tracking Demo</span>
-              <i class="fa-solid fa-arrow-right"></i>
-            </button>
+        <div class="tech-why-card">
+          <div class="tech-why-icon">
+            <i class="fa-solid fa-chart-pie"></i>
           </div>
+          <h4>Data-driven Decisions</h4>
+          <p>
+            Live digital dashboards and milestone reports help leadership stakeholders make faster, smarter business decisions.
+          </p>
+        </div>
 
-          <!-- Pane 3: Mobile Field Telemetry & DPR -->
-          <div class="tech-pane" id="pane-tab-field" role="tabpanel">
-            <div class="tech-pane-top">
-              <span class="tech-badge">
-                <i class="fa-solid fa-mobile-screen"></i> Module 03: Field Operations
-              </span>
-              <div class="tech-status-indicator">
-                <span></span> Field Supervisors Online: 18 Sites Active
-              </div>
-            </div>
-            <h3 class="tech-pane-title">Digital Daily Progress Reports &amp; Joint Measurements.</h3>
-            <p class="tech-pane-desc">
-              Our on-site project engineers log daily skilled manpower strength, record material gate receipts (GRN), pin geo-tagged photographs directly to 2D CAD layouts, and execute client-verified Joint Measurement Records (JMR) directly from the field.
-            </p>
-
-            <div class="tech-ui-mockup">
-              <div class="tech-mockup-header">
-                <div class="tech-mockup-dots">
-                  <span></span><span></span><span></span>
-                </div>
-                <div>MOBILE SITE TELEMETRY &nbsp;|&nbsp; TODAY'S SITE PROGRESS LOG</div>
-                <div class="badge-locked"><i class="fa-solid fa-circle-check"></i> JMR SIGNED</div>
-              </div>
-              <table class="tech-data-table">
-                <thead>
-                  <tr>
-                    <th>Log Stream</th>
-                    <th>Site Metric</th>
-                    <th>Verification Timestamp</th>
-                    <th>Quality Status</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>Daily Skilled Manpower</td>
-                    <td>42 Trades (Carpentry, HVAC, Electrical)</td>
-                    <td>08:30 AM Shift Start</td>
-                    <td><span class="badge-locked">100% Strength</span></td>
-                  </tr>
-                  <tr>
-                    <td>Gate Inward (GRN)</td>
-                    <td>120 Acoustic Ceiling Baffles (Saint-Gobain)</td>
-                    <td>11:45 AM Delivery Scan</td>
-                    <td><span class="badge-locked">QC Passed</span></td>
-                  </tr>
-                  <tr>
-                    <td>Digital Snag Pinning</td>
-                    <td>Executive Boardroom Level 15 CAD Pin #22</td>
-                    <td>03:15 PM Rectified</td>
-                    <td><span class="badge-locked">Zero Snags</span></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div class="tech-bullets">
-              <div class="tech-bullet-item">
-                <i class="fa-solid fa-check-double"></i>
-                <span>Zero paper bureaucracy: All DPRs, material inspections, and gate passes stored in cloud.</span>
-              </div>
-              <div class="tech-bullet-item">
-                <i class="fa-solid fa-check-double"></i>
-                <span>Digital JMR sign-off with client project managers prevents billing disputes at handover.</span>
-              </div>
-            </div>
-
-            <button type="button" class="btn btn-gold start-project-trigger" data-typology="Corporate Office">
-              <span>View Sample Site DPR</span>
-              <i class="fa-solid fa-arrow-right"></i>
-            </button>
+        <div class="tech-why-card">
+          <div class="tech-why-icon">
+            <i class="fa-solid fa-shield-halved"></i>
           </div>
-
-          <!-- Pane 4: Procurement & 3-Way Audit -->
-          <div class="tech-pane" id="pane-tab-procure" role="tabpanel">
-            <div class="tech-pane-top">
-              <span class="tech-badge">
-                <i class="fa-solid fa-receipt"></i> Module 04: Fiscal Governance
-              </span>
-              <div class="tech-status-indicator">
-                <span></span> Audit Engine: Active Reconciliation
-              </div>
-            </div>
-            <h3 class="tech-pane-title">Automated 3-Way Reconciliation &amp; Zero Duplicate Invoicing.</h3>
-            <p class="tech-pane-desc">
-              Protecting corporate capital requires strict fiscal governance. Our enterprise system runs automated 3-way matching between Purchase Orders, Site Gate Receipts (GRN), and Vendor Tax Invoices — making duplicate bills or unauthorized trade claims structurally impossible.
-            </p>
-
-            <div class="tech-ui-mockup">
-              <div class="tech-mockup-header">
-                <div class="tech-mockup-dots">
-                  <span></span><span></span><span></span>
-                </div>
-                <div>3-WAY RECONCILIATION ENGINE &nbsp;|&nbsp; TRADE PACKAGE: HVAC &amp; MEP</div>
-                <div class="badge-locked"><i class="fa-solid fa-shield-check"></i> AUDIT PASSED</div>
-              </div>
-              <table class="tech-data-table">
-                <thead>
-                  <tr>
-                    <th>Verification Stage</th>
-                    <th>Document Reference</th>
-                    <th>Reconciled Amount</th>
-                    <th>Discrepancy</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>1. Approved PO</td>
-                    <td>PO-MEP-0182</td>
-                    <td>₹34,50,000</td>
-                    <td><span class="badge-locked">₹0.00 Variance</span></td>
-                  </tr>
-                  <tr>
-                    <td>2. Physical Gate GRN</td>
-                    <td>GRN-DELHI-0941</td>
-                    <td>₹34,50,000</td>
-                    <td><span class="badge-locked">100% Received</span></td>
-                  </tr>
-                  <tr>
-                    <td>3. Vendor Tax Invoice</td>
-                    <td>INV-DAIKIN-2026-99</td>
-                    <td>₹34,50,000</td>
-                    <td><span class="badge-locked">Approved &amp; Cleared</span></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div class="tech-bullets">
-              <div class="tech-bullet-item">
-                <i class="fa-solid fa-check-double"></i>
-                <span>Strict GST &amp; TDS compliance engine with automatic vendor retention tracking.</span>
-              </div>
-              <div class="tech-bullet-item">
-                <i class="fa-solid fa-check-double"></i>
-                <span>Transparent client running account (RA) bills backed by verified physical measurements.</span>
-              </div>
-            </div>
-
-            <button type="button" class="btn btn-gold start-project-trigger" data-typology="Corporate Office">
-              <span>Book Financial Governance Briefing</span>
-              <i class="fa-solid fa-arrow-right"></i>
-            </button>
-          </div>
+          <h4>Quality &amp; Accountability</h4>
+          <p>
+            Standardized digital quality checklists and documentation ensure consistent standards, zero snags, and strict accountability.
+          </p>
         </div>
       </div>
 
-      <!-- 4-Pillar Advantage Cards -->
-      <div class="tech-advantage-grid">
-        <div class="tech-adv-card">
-          <div class="tech-adv-num">01</div>
-          <h3 class="tech-adv-title">24/7 Client Transparency Portal</h3>
-          <p class="tech-adv-desc">
-            Direct CXO access to live site camera feeds, weekly 4K drone progress logs, and drawing archives from any device.
+      <!-- Part 2: Our Digital Capabilities -->
+      <div class="tech-subheading-wrap">
+        <h3 class="tech-subheading">Our Digital Capabilities</h3>
+        <p class="tech-subheading-desc">
+          Proprietary digital workflows engineered to eliminate friction from concept to final handover.
+        </p>
+      </div>
+
+      <div class="tech-capabilities-grid">
+        <div class="tech-cap-card">
+          <span class="tech-cap-badge">Core Engine</span>
+          <div class="tech-cap-icon">
+            <i class="fa-solid fa-gauge-high"></i>
+          </div>
+          <h4>Digital Project Dashboard</h4>
+          <p>
+            Track project milestones, weekly progress logs, site photographs, client approvals, and key deliverables from a centralized portal.
           </p>
         </div>
 
-        <div class="tech-adv-card">
-          <div class="tech-adv-num">02</div>
-          <h3 class="tech-adv-title">Zero Financial Surprises</h3>
-          <p class="tech-adv-desc">
-            Fixed-rate contractual commitment backed by itemized BOQ estimation. Unapproved variation bills are structurally impossible.
+        <div class="tech-cap-card">
+          <span class="tech-cap-badge">Financial</span>
+          <div class="tech-cap-icon">
+            <i class="fa-solid fa-file-invoice-dollar"></i>
+          </div>
+          <h4>Smart BOQ Management</h4>
+          <p>
+            Digitally managed Bills of Quantities improve cost visibility, eliminate scope errors, and simplify commercial budgeting.
           </p>
         </div>
 
-        <div class="tech-adv-card">
-          <div class="tech-adv-num">03</div>
-          <h3 class="tech-adv-title">Single Turnkey Accountability</h3>
-          <p class="tech-adv-desc">
-            No finger-pointing between architects and contractors. One unified team takes total legal and execution responsibility.
+        <div class="tech-cap-card">
+          <span class="tech-cap-badge">Cloud Hub</span>
+          <div class="tech-cap-icon">
+            <i class="fa-solid fa-folder-open"></i>
+          </div>
+          <h4>Document Management</h4>
+          <p>
+            Access Good-for-Construction (GFC) drawings, statutory approvals, technical specifications, and contracts from one secure cloud location.
           </p>
         </div>
 
-        <div class="tech-adv-card">
-          <div class="tech-adv-num">04</div>
-          <h3 class="tech-adv-title">Snag-Free Handover Standard</h3>
-          <p class="tech-adv-desc">
-            Every room undergoes a 280-point digital checklist, 360° virtual scan, and comprehensive MEP commissioning audit before keys handoff.
+        <div class="tech-cap-card">
+          <span class="tech-cap-badge">Quality</span>
+          <div class="tech-cap-icon">
+            <i class="fa-solid fa-list-check"></i>
+          </div>
+          <h4>Quality Inspection</h4>
+          <p>
+            Structured digital quality checklists and 280-point inspection protocols ensure rigorous consistency throughout on-site execution.
           </p>
+        </div>
+
+        <div class="tech-cap-card">
+          <span class="tech-cap-badge">Reporting</span>
+          <div class="tech-cap-icon">
+            <i class="fa-solid fa-camera"></i>
+          </div>
+          <h4>Progress Reporting</h4>
+          <p>
+            Receive scheduled weekly progress reports with high-resolution site photography, physical milestone updates, and execution summaries.
+          </p>
+        </div>
+
+        <div class="tech-cap-card">
+          <span class="tech-cap-badge">Supply Chain</span>
+          <div class="tech-cap-icon">
+            <i class="fa-solid fa-truck-fast"></i>
+          </div>
+          <h4>Procurement Tracking</h4>
+          <p>
+            Track material manufacturing, dispatch timelines, and site delivery schedules for seamless coordination and zero delays.
+          </p>
+        </div>
+      </div>
+
+      <!-- Part 3: The Boss Advantage -->
+      <div class="tech-advantage-wrapper">
+        <div class="tech-header" style="margin-bottom: 24px;">
+          <div class="section-tag">
+            The Boss Interiors Advantage
+          </div>
+          <h3 class="heading-display" style="font-size: clamp(2rem, 3vw, 2.8rem);">
+            Transparent Commercial Fit-Outs
+          </h3>
+        </div>
+
+        <div class="tech-adv-grid-6">
+          <div class="tech-adv-item">
+            <div class="tech-adv-item-num">01</div>
+            <div class="tech-adv-item-content">
+              <h5>Better Project Visibility</h5>
+              <p>Complete remote transparency into real-time site milestones, issues, and progress.</p>
+            </div>
+          </div>
+
+          <div class="tech-adv-item">
+            <div class="tech-adv-item-num">02</div>
+            <div class="tech-adv-item-content">
+              <h5>Faster Decision Making</h5>
+              <p>Streamlined cloud approvals for drawings, samples, and specification revisions.</p>
+            </div>
+          </div>
+
+          <div class="tech-adv-item">
+            <div class="tech-adv-item-num">03</div>
+            <div class="tech-adv-item-content">
+              <h5>Improved Cost Control</h5>
+              <p>Itemized BOQ structures with zero hidden surprises or unapproved variations.</p>
+            </div>
+          </div>
+
+          <div class="tech-adv-item">
+            <div class="tech-adv-item-num">04</div>
+            <div class="tech-adv-item-content">
+              <h5>Reduced Site Rework</h5>
+              <p>Standardized MEP and civil quality checklists prevent expensive site rectifications.</p>
+            </div>
+          </div>
+
+          <div class="tech-adv-item">
+            <div class="tech-adv-item-num">05</div>
+            <div class="tech-adv-item-content">
+              <h5>Structured Documentation</h5>
+              <p>All as-built drawings, warranties, test certificates, and manuals organized digitally.</p>
+            </div>
+          </div>
+
+          <div class="tech-adv-item">
+            <div class="tech-adv-item-num">06</div>
+            <div class="tech-adv-item-content">
+              <h5>On-Time Delivery</h5>
+              <p>Proactive critical-path schedule management ensuring contractually guaranteed handovers.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA Box inside wrapper -->
+        <div class="tech-cta-box">
+          <div>
+            <h4>Ready To Transform Your Workspace?</h4>
+            <p>Whether you're planning a corporate office, retail flagship, or co-working space, our tech-backed team is ready.</p>
+          </div>
+          <button type="button" class="btn btn-gold start-project-trigger">
+            <span>Start Your Project</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
         </div>
       </div>
     </div>
