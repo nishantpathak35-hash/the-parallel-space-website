@@ -49,7 +49,7 @@
   const stageToggle = document.getElementById('stageToggle');
   if (stageImgs.length === 4 && stageBtns.length === 4) {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const durations = [3000, 3000, 4000, 4500];
+    const durations = [1650, 1750, 2100, 2600];
     let current = reduceMotion ? 3 : 0;
     let playing = !reduceMotion;
     let timer = null;

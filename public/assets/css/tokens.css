@@ -35,7 +35,7 @@
 
   /* Motion */
   --ease-arch: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-fast: 200ms;
-  --dur-med: 420ms;
-  --dur-cinematic: 1100ms;
+  --dur-fast: 180ms;
+  --dur-med: 380ms;
+  --dur-cinematic: 820ms;
 }

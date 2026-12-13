@@ -235,7 +235,7 @@ ul, ol { padding-left: 0; list-style: none; }
 }
 .stage-bar-fill {
   height: 100%; width: 25%; background: var(--soft-white);
-  transition: width 500ms var(--ease-arch);
+  transition: width 680ms var(--ease-arch);
 }
 .stage-list {
   display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
