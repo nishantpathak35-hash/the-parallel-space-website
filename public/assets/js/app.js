@@ -33,11 +33,23 @@
   }
 
   // Privacy-safe analytics event dispatcher (never sends PII or file contents)
+  const GA4_ID = 'G-S30VRFBV1L';
+  if (GA4_ID && typeof window.gtag !== 'function') {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', GA4_ID, { anonymize_ip: true });
+    const gs = document.createElement('script');
+    gs.async = true;
+    gs.src = `https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`;
+    document.head.appendChild(gs);
+  }
+
   function trackEvent(name, props) {
     try {
       const payload = { event: name, page: window.location.pathname, ...(props || {}) };
       window.dispatchEvent(new CustomEvent('tps:track', { detail: payload }));
-      if (Array.isArray(window.dataLayer)) window.dataLayer.push(payload);
+      if (typeof window.gtag === 'function') window.gtag('event', name, { page_path: window.location.pathname, ...(props || {}) });
     } catch { /* no-op */ }
   }
 
