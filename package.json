@@ -1,13 +1,19 @@
-﻿{
-  name: boss-interiors-website,
-  version: 1.0.0,
-  description: Boss Interiors Pvt Ltd - Premier Commercial Interior Design & Build Firm Website,
-  main: server.js,
-  scripts: {
-    start: node server.js,
-    serve: npx serve .
+{
+  "name": "the-parallel-space-website",
+  "version": "2.0.0",
+  "description": "The Parallel Space Private Limited - Commercial Interior Design & Turnkey Build Studio",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "serve": "npx serve ."
   },
-  keywords: [commercial-interior, design-and-build, corporate-fitout],
-  author: Boss Interiors Pvt Ltd,
-  license: UNLICENSED
+  "keywords": [
+    "the-parallel-space",
+    "commercial-interior",
+    "design-and-build",
+    "corporate-fitout",
+    "turnkey-interiors"
+  ],
+  "author": "The Parallel Space Private Limited",
+  "license": "UNLICENSED"
 }
