@@ -135,11 +135,15 @@ ul, ol { padding-left: 0; list-style: none; }
 }
 
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; width: 100%; }
-.brand-lockup { position: relative; display: inline-flex; align-items: center; width: 158px; height: 46px; flex-shrink: 0; }
-.brand-lockup img { width: 158px; height: 46px; object-fit: contain; object-position: left center; display: block; }
-.brand-logo-reverse { display: none !important; }
-.site-header.is-overlay:not(.scrolled) .brand-logo-primary { display: none !important; }
-.site-header.is-overlay:not(.scrolled) .brand-logo-reverse { display: block !important; }
+.brand-lockup { position: relative; display: inline-flex; align-items: center; gap: 12px; height: 46px; flex-shrink: 0; }
+.brand-bars { display: inline-flex; gap: 5px; height: 40px; flex-shrink: 0; }
+.brand-bar-1 { width: 4.5px; height: 100%; background: var(--ink); transition: background-color var(--dur-med) ease; }
+.brand-bar-2 { width: 4.5px; height: 100%; background: var(--gold); }
+.brand-stack { display: flex; flex-direction: column; justify-content: space-between; height: 40px; font-family: var(--font-sans); font-size: 11px; font-weight: 500; line-height: 1; letter-spacing: 0.34em; color: var(--ink); transition: color var(--dur-med) ease; }
+.site-header.is-overlay:not(.scrolled) .brand-bar-1 { background: var(--ivory); }
+.site-header.is-overlay:not(.scrolled) .brand-stack { color: var(--ivory); }
+.site-footer .brand-bar-1 { background: var(--ivory); }
+.site-footer .brand-stack { color: var(--ivory); }
 
 .nav-links { display: flex; align-items: center; gap: 28px; }
 .nav-links a {
