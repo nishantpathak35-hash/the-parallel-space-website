@@ -1,24 +1,25 @@
 /* ==========================================================================
-   The Parallel Space Private Limited — Flagship Architectural Design Tokens
+   The Parallel Space Private Limited — Official Brand Design Tokens
+   Derived from Official Parallel-Line Logo (Charcoal + Champagne Gold + Warm Ivory)
    ========================================================================== */
 :root {
-  /* Core Architectural Palette */
-  --ink: #0B1717;           /* Architectural Ink */
-  --deep-teal: #142827;     /* Deep Teal */
-  --muted-teal: #559D97;    /* Muted Teal */
-  --limestone: #F3F0E9;     /* Warm Limestone */
-  --soft-white: #FAF9F6;    /* Soft White */
-  --concrete: #A4AAA6;      /* Concrete Grey */
-  --charcoal: #242B28;      /* Text Charcoal */
+  /* Official Architectural Palette */
+  --ink: #292820;           /* Architectural Black / Charcoal */
+  --ink-deep: #1C1B15;      /* Deep Charcoal Surface */
+  --gold: #B99C6C;          /* Champagne Gold (used sparingly) */
+  --ivory: #F5F0E8;         /* Warm Ivory */
+  --white: #FFFFFF;         /* Pure White */
+  --stone: #79766E;         /* Stone Grey */
+  --charcoal: #292820;      /* Primary Body Ink */
 
   /* Hairlines & Surfaces */
-  --line: rgba(11, 23, 23, 0.12);
-  --line-strong: rgba(11, 23, 23, 0.24);
-  --line-light: rgba(250, 249, 246, 0.16);
+  --line: rgba(41, 40, 32, 0.14);
+  --line-strong: rgba(41, 40, 32, 0.28);
+  --line-light: rgba(245, 240, 232, 0.18);
 
   /* Semantic Status (Restrained) */
-  --status-ok-bg: #EEF4F2;
-  --status-ok-ink: #142827;
+  --status-ok-bg: #F2F4EE;
+  --status-ok-ink: #292820;
   --status-err-bg: #F9EFEF;
   --status-err-ink: #7F1D1D;
 
@@ -27,11 +28,11 @@
   --font-display: 'Instrument Serif', Georgia, serif;
 
   /* Layout & Spacing */
-  --container: 1320px;
-  --gutter: clamp(20px, 4vw, 56px);
-  --space-section: clamp(72px, 9vw, 132px);
+  --container: 1440px;
+  --gutter: clamp(20px, 4vw, 64px);
+  --space-section: clamp(72px, 9vw, 128px);
   --space-tight: clamp(44px, 5vw, 72px);
-  --header-h: 72px;
+  --header-h: 80px;
 
   /* Motion */
   --ease-arch: cubic-bezier(0.22, 1, 0.36, 1);

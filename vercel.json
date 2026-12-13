@@ -4,6 +4,7 @@
     { "src": "*.html", "use": "@vercel/static" },
     { "src": "robots.txt", "use": "@vercel/static" },
     { "src": "sitemap.xml", "use": "@vercel/static" },
+    { "src": "site.webmanifest", "use": "@vercel/static" },
     { "src": "public/**", "use": "@vercel/static" },
     { "src": "api/*.js", "use": "@vercel/node" }
   ],
@@ -28,6 +29,7 @@
     { "src": "/api/([a-zA-Z0-9_-]+)", "dest": "/api/$1.js" },
     { "src": "/robots.txt", "dest": "/robots.txt" },
     { "src": "/sitemap.xml", "dest": "/sitemap.xml" },
+    { "src": "/site.webmanifest", "dest": "/site.webmanifest" },
     { "src": "/", "dest": "/index.html" },
     { "src": "/about", "dest": "/about.html" },
     { "src": "/services", "dest": "/services.html" },

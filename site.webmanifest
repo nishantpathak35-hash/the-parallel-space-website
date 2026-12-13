@@ -1,0 +1,20 @@
+{
+  "name": "The Parallel Space Private Limited",
+  "short_name": "The Parallel Space",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5F0E8",
+  "theme_color": "#292820",
+  "icons": [
+    {
+      "src": "/public/images/brand/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/public/images/brand/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

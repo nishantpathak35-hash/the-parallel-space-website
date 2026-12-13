@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236 68" width="236" height="68" role="img" aria-label="The Parallel Space">
+  <!-- Two parallel vertical architectural lines -->
+  <rect x="4" y="6" width="5.5" height="56" fill="#292820"/>
+  <rect x="14.5" y="6" width="5.5" height="56" fill="#B99C6C"/>
+  <!-- Stacked uppercase architectural wordmark -->
+  <g fill="#292820" font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" letter-spacing="4.2">
+    <text x="34" y="19">THE</text>
+    <text x="34" y="39">PARALLEL</text>
+    <text x="34" y="59">SPACE</text>
+  </g>
+</svg>
