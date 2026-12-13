@@ -7,8 +7,9 @@ window.TPS_DATA = {
     shortName: 'The Parallel Space',
     cin: 'U74102UW2026PTC262271',
     registeredOffice: 'G-04, Ground Floor, Plot No-41, Block-B, Sector-63, Noida - 201301',
+    telephone: '+91 8368239112',
     emails: {
-      projects: 'projects@theparallelspace.in',
+      business: 'business@theparallelspace.in',
       general: 'hello@theparallelspace.in'
     },
     domain: 'https://theparallelspace.in'

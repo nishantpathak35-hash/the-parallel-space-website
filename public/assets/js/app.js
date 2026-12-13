@@ -385,10 +385,10 @@
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.ok || !data.refId) {
-          throw new Error(data.error || 'Unable to confirm receipt. Please write to projects@theparallelspace.in.');
+          throw new Error(data.error || 'Unable to confirm receipt. Please write to business@theparallelspace.in.');
         }
 
-        fetch('https://formsubmit.co/ajax/projects@theparallelspace.in', {
+        fetch('https://formsubmit.co/ajax/business@theparallelspace.in', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({ _subject: `Project Enquiry (${data.refId}) — ${payload.company}`, reference: data.refId, ...payload })
