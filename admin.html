@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEO &amp; Lead CRM Admin | The Parallel Space</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="/public/images/brand/favicon.ico" sizes="any" />
+  <link rel="stylesheet" href="/public/assets/css/tokens.css" />
+  <link rel="stylesheet" href="/public/assets/css/styles.css" />
+</head>
+<body>
+  <header class="site-header" style="position:static;">
+    <div class="container header-inner">
+      <a href="/" class="brand-lockup" aria-label="The Parallel Space Home">
+        <span class="brand-bars" aria-hidden="true"><span class="brand-bar-1"></span><span class="brand-bar-2"></span></span>
+        <span class="brand-stack"><span>THE</span><span>PARALLEL</span><span>SPACE</span></span>
+      </a>
+      <div style="font-size:13px; color:var(--stone);">SEO &amp; Lead CRM Administration</div>
+    </div>
+  </header>
+
+  <main class="section-tight">
+    <div class="container">
+      <div id="authGate" class="form-surface" style="max-width:480px; margin:0 auto;">
+        <div class="eyebrow">Restricted Access</div>
+        <h1 class="section-heading" style="font-size:2rem; margin-bottom:12px;">Admin Sign In</h1>
+        <p style="font-size:14px; color:var(--stone); margin-bottom:18px;">Enter the configured <code>ADMIN_ACCESS_TOKEN</code> to view CRM enquiries, email delivery logs and SEO integration status.</p>
+        <div class="field" style="margin-bottom:14px;">
+          <label for="adminToken">Admin Access Token</label>
+          <input id="adminToken" type="password" autocomplete="off" />
+        </div>
+        <button type="button" id="loginBtn" class="btn btn-ink" style="width:100%;">Access Dashboard</button>
+        <div id="authErr" class="alert-box alert-error"></div>
+      </div>
+
+      <div id="adminApp" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; margin-bottom:28px;">
+          <div>
+            <div class="eyebrow">Operations &amp; Organic Growth</div>
+            <h1 class="section-heading" style="font-size:2.2rem;">SEO &amp; Commercial Lead CRM</h1>
+          </div>
+          <button type="button" id="refreshBtn" class="btn btn-line">Refresh Data</button>
+        </div>
+
+        <!-- Real Integration Status (No Dummy Numbers) -->
+        <div id="statusCards" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:16px; margin-bottom:36px;"></div>
+
+        <!-- Commercial Leads CRM -->
+        <div class="form-surface" style="margin-bottom:32px; overflow-x:auto;">
+          <h2 class="section-heading" style="font-size:1.6rem; margin-bottom:16px;">Commercial Enquiries (INR 15L+ Qualified)</h2>
+          <table style="width:100%; border-collapse:collapse; font-size:13.5px; min-width:860px;">
+            <thead>
+              <tr style="border-bottom:2px solid var(--ink); text-align:left;">
+                <th style="padding:10px 8px;">Ref</th>
+                <th style="padding:10px 8px;">Client &amp; Company</th>
+                <th style="padding:10px 8px;">Location &amp; Budget</th>
+                <th style="padding:10px 8px;">Source / Landing</th>
+                <th style="padding:10px 8px;">Email Status</th>
+                <th style="padding:10px 8px;">CRM Stage</th>
+                <th style="padding:10px 8px;">Action</th>
+              </tr>
+            </thead>
+            <tbody id="leadsBody"></tbody>
+          </table>
+        </div>
+
+        <!-- Email Notification Settings & Delivery Logs -->
+        <div class="form-grid" style="margin-bottom:32px;">
+          <div class="form-surface">
+            <h2 class="section-heading" style="font-size:1.5rem; margin-bottom:16px;">Email Notification Settings</h2>
+            <div class="field" style="margin-bottom:12px;"><label for="setPrimary">Primary Recipient Email(s)</label><input id="setPrimary" /></div>
+            <div class="field" style="margin-bottom:12px;"><label for="setCc">CC Recipients</label><input id="setCc" /></div>
+            <div class="field" style="margin-bottom:12px;"><label for="setAckSubj">Customer Acknowledgement Subject</label><input id="setAckSubj" /></div>
+            <div class="field" style="margin-bottom:14px;">
+              <label style="display:flex; align-items:center; gap:8px;">
+                <input type="checkbox" id="setAckEnabled" style="width:16px; height:16px; min-height:16px;" />
+                <span>Send automatic customer acknowledgement</span>
+              </label>
+            </div>
+            <button type="button" id="saveSettingsBtn" class="btn btn-ink">Save Email Settings</button>
+            <div id="settingsMsg" class="alert-box alert-success"></div>
+          </div>
+
+          <div class="form-surface" style="overflow-x:auto;">
+            <h2 class="section-heading" style="font-size:1.5rem; margin-bottom:16px;">Email Delivery Logs</h2>
+            <div id="emailLogsList" style="display:grid; gap:10px; font-size:13px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/public/assets/js/admin.js" defer></script>
+</body>
+</html>

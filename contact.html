@@ -52,8 +52,8 @@
         <a href="/about">About</a>
         <a href="/services">Expertise</a>
         <a href="/projects">Selected Work</a>
+        <a href="/insights">Insights</a>
         <a href="/technology">Technology</a>
-        <a href="/how-we-work">Our Approach</a>
         <a href="/contact" aria-current="page">Contact</a>
       </nav>
       <div style="display:flex; align-items:center; gap:12px;">
@@ -71,8 +71,8 @@
       <a href="/about">About</a>
       <a href="/services">Expertise</a>
       <a href="/projects">Selected Work</a>
+      <a href="/insights">Insights</a>
       <a href="/technology">Technology</a>
-      <a href="/how-we-work">Our Approach</a>
       <a href="/contact" aria-current="page">Contact</a>
     </nav>
     <div style="padding-top:24px; font-size:13px; color:var(--concrete);">
@@ -103,8 +103,10 @@
           <div style="border-top:1px solid var(--line); padding-top:20px; display:grid; gap:14px; font-size:14.5px; color:var(--charcoal);">
             <div><strong>Address:</strong> G-04, Ground Floor, Plot No-41, Block-B, Sector-63, Noida - 201301</div>
             <div><strong>CIN:</strong> U74102UW2026PTC262271</div>
-            <div><strong>Telephone:</strong> <a href="tel:+918368239112" style="text-decoration:underline;">+91 8368239112</a></div>
-            <div><strong>Email:</strong> <a href="mailto:business@theparallelspace.in" style="text-decoration:underline;">business@theparallelspace.in</a></div>
+            <div><strong>Telephone:</strong> <a href="tel:+918368239112" data-track="phone_call_click" style="text-decoration:underline;">+91 8368239112</a></div>
+            <div><strong>WhatsApp:</strong> <a href="https://wa.me/918368239112" target="_blank" rel="noopener" data-track="whatsapp_click" style="text-decoration:underline;">Message on WhatsApp</a></div>
+            <div><strong>Email:</strong> <a href="mailto:business@theparallelspace.in" data-track="email_click" style="text-decoration:underline;">business@theparallelspace.in</a></div>
+            <div style="margin-top:8px; padding:12px; background:var(--ivory); border-left:2px solid var(--gold); font-size:13px;"><strong>Scope Policy:</strong> Commercial interior, architectural and turnkey fit-out mandates only. Minimum project value: <strong>INR 15 lakh</strong>.</div>
           </div>
         </div>
 
@@ -112,22 +114,43 @@
           <form id="consultationForm" novalidate>
             <div class="hp-field" aria-hidden="true"><label for="cWebsite">Website</label><input id="cWebsite" name="website" tabindex="-1" autocomplete="off" /></div>
             <div class="form-grid">
-              <div class="field"><label for="cName">Your name *</label><input id="cName" required autocomplete="name" /><span class="field-error">Please enter your name.</span></div>
-              <div class="field"><label for="cCompany">Organisation *</label><input id="cCompany" required autocomplete="organization" /><span class="field-error">Please enter your organisation.</span></div>
-              <div class="field"><label for="cEmail">Business email *</label><input id="cEmail" type="email" required autocomplete="email" /><span class="field-error">Please enter a valid business email.</span></div>
-              <div class="field"><label for="cPhone">Contact number *</label><input id="cPhone" type="tel" required autocomplete="tel" /><span class="field-error">Please enter a valid contact number.</span></div>
-              <div class="field"><label for="cLocation">Project location</label><input id="cLocation" placeholder="City or business district" /></div>
-              <div class="field"><label for="cArea">Approximate area</label><input id="cArea" placeholder="e.g. 10,000 sq.ft" /></div>
+              <div class="field"><label for="cName">Full name *</label><input id="cName" required autocomplete="name" /><span class="field-error">Please enter your name.</span></div>
+              <div class="field"><label for="cCompany">Company name *</label><input id="cCompany" required autocomplete="organization" /><span class="field-error">Please enter your company name.</span></div>
+              <div class="field"><label for="cDesignation">Designation</label><input id="cDesignation" placeholder="e.g. Founder, Admin Head, Procurement" /></div>
+              <div class="field"><label for="cEmail">Work email *</label><input id="cEmail" type="email" required autocomplete="email" /><span class="field-error">Please enter a valid work email.</span></div>
+              <div class="field"><label for="cPhone">Mobile number *</label><input id="cPhone" type="tel" required autocomplete="tel" /><span class="field-error">Please enter a valid mobile number.</span></div>
+              <div class="field"><label for="cLocation">Project location</label><input id="cLocation" placeholder="Gurgaon, Noida, Delhi, NCR" /></div>
               <div class="field">
-                <label for="cType">Project type</label>
+                <label for="cType">Commercial property type</label>
                 <select id="cType">
-                  <option value="Corporate workplaces">Corporate workplaces</option>
-                  <option value="Flexible workspaces">Flexible workspaces</option>
-                  <option value="Retail environments">Retail environments</option>
-                  <option value="Commercial interiors">Commercial interiors</option>
+                  <option value="Corporate workplaces">Corporate office</option>
+                  <option value="Flexible workspaces">Coworking space</option>
+                  <option value="Retail environments">Retail store / showroom</option>
+                  <option value="Commercial interiors">Hospitality / commercial space</option>
                 </select>
               </div>
-              <div class="field"><label for="cTimeline">Expected timeline</label><input id="cTimeline" placeholder="Target start or handover window" /></div>
+              <div class="field"><label for="cArea">Carpet area (sq.ft)</label><input id="cArea" placeholder="e.g. 8,000 sq.ft" /></div>
+              <div class="field">
+                <label for="cCondition">Existing property condition</label>
+                <select id="cCondition">
+                  <option value="Bare Shell">Bare Shell</option>
+                  <option value="Warm Shell">Warm Shell</option>
+                  <option value="Existing Fitted Space (Renovation)">Existing Fitted Space (Renovation)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="cBudget">Budget range (Min. INR 15 lakh) *</label>
+                <select id="cBudget" required>
+                  <option value="INR 15-25 lakh">INR 15-25 lakh</option>
+                  <option value="INR 25-50 lakh">INR 25-50 lakh</option>
+                  <option value="INR 50 lakh-1 crore">INR 50 lakh-1 crore</option>
+                  <option value="INR 1-2 crore">INR 1-2 crore</option>
+                  <option value="INR 2-5 crore">INR 2-5 crore</option>
+                  <option value="INR 5 crore+">INR 5 crore+</option>
+                </select>
+              </div>
+              <div class="field"><label for="cScope">Scope of work</label><input id="cScope" placeholder="Turnkey Design &amp; Build / BOQ Execution" /></div>
+              <div class="field"><label for="cTimeline">Expected mobilisation date</label><input id="cTimeline" placeholder="e.g. January 2027" /></div>
               <div class="field full"><label for="cNotes">Tell us about your requirements</label><textarea id="cNotes" rows="4" placeholder="Base-build condition, functional brief, seating or operational notes"></textarea></div>
               <div class="field full">
                 <label for="cFile">Attach project brief, BOQ or floor plan, if available (PDF, Excel, CSV, DWG, PNG, JPG, max 5 MB)</label>

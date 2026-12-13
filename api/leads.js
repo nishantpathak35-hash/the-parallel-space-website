@@ -1,9 +1,19 @@
-import fs from 'fs';
 import path from 'path';
+import { loadDb, saveDb } from './_lib/storage.js';
+import { dispatchLeadEmails } from './_lib/mailer.js';
 
 const ALLOWED_EXT = new Set(['.pdf', '.xlsx', '.xls', '.csv', '.dwg', '.png', '.jpg', '.jpeg']);
 const MAX_FILE_BYTES = 5 * 1024 * 1024;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const VALID_BUDGETS = new Set([
+  'INR 15-25 lakh',
+  'INR 25-50 lakh',
+  'INR 50 lakh-1 crore',
+  'INR 1-2 crore',
+  'INR 2-5 crore',
+  'INR 5 crore+'
+]);
+
 const RATE_WINDOW_MS = 60 * 1000;
 const RATE_MAX = 8;
 const rateBuckets = new Map();
@@ -37,12 +47,21 @@ export default async function handler(req, res) {
 
   const name = String(body.name || '').trim().slice(0, 120);
   const company = String(body.company || '').trim().slice(0, 160);
-  const email = String(body.email || '').trim().slice(0, 160);
+  const designation = String(body.designation || '').trim().slice(0, 100);
+  const email = String(body.email || '').trim().toLowerCase().slice(0, 160);
   const phone = String(body.phone || '').trim().slice(0, 32);
+  const propertyType = String(body.propertyType || body.spaceType || 'Corporate workplaces').trim().slice(0, 80);
+  const budgetRange = String(body.budgetRange || '').trim().slice(0, 60);
   const consent = Boolean(body.consent);
 
+  if (/residential|home\s*interior|kitchen/i.test(propertyType)) {
+    return res.status(400).json({ ok: false, error: 'The Parallel Space undertakes commercial projects only (minimum INR 15 lakh).' });
+  }
+  if (budgetRange && !VALID_BUDGETS.has(budgetRange)) {
+    return res.status(400).json({ ok: false, error: 'Please select a valid commercial project budget (minimum INR 15 lakh).' });
+  }
   if (!name || !company || !EMAIL_RE.test(email) || phone.replace(/\D/g, '').length < 7) {
-    return res.status(400).json({ ok: false, error: 'Please provide valid contact name, company, email, and phone number.' });
+    return res.status(400).json({ ok: false, error: 'Please provide valid name, organisation, business email, and mobile number.' });
   }
   if (!consent) {
     return res.status(400).json({ ok: false, error: 'Privacy consent is required before submitting.' });
@@ -59,35 +78,64 @@ export default async function handler(req, res) {
     attachmentMeta = { name: fname, size: fsize };
   }
 
+  const db = await loadDb();
+
+  // Duplicate enquiry detection (same email + company within 10 minutes)
+  const tenMinsAgo = Date.now() - 10 * 60 * 1000;
+  const dup = db.leads.find(l =>
+    l.email === email &&
+    l.company.toLowerCase() === company.toLowerCase() &&
+    new Date(l.createdAt).getTime() > tenMinsAgo
+  );
+  if (dup) {
+    return res.status(200).json({ ok: true, refId: dup.refId, duplicate: true });
+  }
+
   const refId = `TPS-${Math.floor(10000 + Math.random() * 90000)}`;
   const entry = {
     refId,
     name,
     company,
+    designation,
     email,
     phone,
     location: String(body.location || '').trim().slice(0, 180),
-    spaceType: String(body.spaceType || '').trim().slice(0, 80),
+    propertyType,
     area: String(body.area || '').trim().slice(0, 60),
-    budgetRange: String(body.budgetRange || '').trim().slice(0, 60),
-    timeline: String(body.timeline || '').trim().slice(0, 120),
+    condition: String(body.condition || '').trim().slice(0, 80),
+    scope: String(body.scope || '').trim().slice(0, 160),
+    mobilisationDate: String(body.mobilisationDate || body.timeline || '').trim().slice(0, 100),
+    budgetRange: budgetRange || 'INR 15-25 lakh',
     notes: String(body.notes || '').trim().slice(0, 1500),
     attachmentMeta,
-    sourcePage: String(body.sourcePage || '/').slice(0, 100),
+    leadSource: String(body.leadSource || 'Direct').slice(0, 120),
+    utm: body.utm && typeof body.utm === 'object' ? body.utm : null,
+    landingPage: String(body.landingPage || body.sourcePage || '/contact').slice(0, 120),
+    status: 'New',
+    followUpDate: '',
+    assignedTo: '',
+    remarks: '',
+    emailStatus: 'pending',
+    emailError: null,
     createdAt: new Date().toISOString()
   };
 
-  try {
-    const tmpFile = path.join('/tmp', 'tps-leads.json');
-    let existing = [];
-    if (fs.existsSync(tmpFile)) {
-      existing = JSON.parse(fs.readFileSync(tmpFile, 'utf8') || '[]');
-    }
-    existing.unshift(entry);
-    fs.writeFileSync(tmpFile, JSON.stringify(existing.slice(0, 200), null, 2));
-  } catch {
-    // Ephemeral /tmp fallback ignored on read-only environments
-  }
+  // Save to database BEFORE sending email
+  db.leads.unshift(entry);
+  db.leads = db.leads.slice(0, 500);
+  await saveDb(db);
 
-  return res.status(201).json({ ok: true, refId });
+  // Dispatch branded notification & acknowledgement emails
+  const delivery = await dispatchLeadEmails(entry, db.settings);
+  entry.emailStatus = delivery.status;
+  entry.emailError = delivery.error;
+  db.emailLogs.unshift({ refId, ...delivery });
+  db.emailLogs = db.emailLogs.slice(0, 300);
+  await saveDb(db);
+
+  return res.status(201).json({
+    ok: true,
+    refId,
+    emailStatus: delivery.status
+  });
 }

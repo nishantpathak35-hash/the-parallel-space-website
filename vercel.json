@@ -1,7 +1,16 @@
 {
   "version": 2,
+  "crons": [
+    {
+      "path": "/api/seo-audit",
+      "schedule": "0 6 * * 1"
+    }
+  ],
   "builds": [
     { "src": "*.html", "use": "@vercel/static" },
+    { "src": "services/*.html", "use": "@vercel/static" },
+    { "src": "locations/*.html", "use": "@vercel/static" },
+    { "src": "insights/*.html", "use": "@vercel/static" },
     { "src": "robots.txt", "use": "@vercel/static" },
     { "src": "sitemap.xml", "use": "@vercel/static" },
     { "src": "site.webmanifest", "use": "@vercel/static" },
@@ -38,11 +47,16 @@
     { "src": "/", "dest": "/index.html" },
     { "src": "/about", "dest": "/about.html" },
     { "src": "/services", "dest": "/services.html" },
+    { "src": "/services/([a-z0-9-]+)", "dest": "/services/$1.html" },
+    { "src": "/locations/([a-z0-9-]+)", "dest": "/locations/$1.html" },
+    { "src": "/insights", "dest": "/insights.html" },
+    { "src": "/insights/([a-z0-9-]+)", "dest": "/insights/$1.html" },
     { "src": "/projects", "dest": "/projects.html" },
     { "src": "/technology", "dest": "/technology.html" },
     { "src": "/how-we-work", "dest": "/how-we-work.html" },
     { "src": "/budget-estimator", "dest": "/budget-estimator.html" },
     { "src": "/contact", "dest": "/contact.html" },
+    { "src": "/admin", "dest": "/admin.html" },
     { "src": "/privacy-policy", "dest": "/privacy-policy.html" },
     { "src": "/terms-of-use", "dest": "/terms-of-use.html" },
     { "handle": "filesystem" },

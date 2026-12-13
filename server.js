@@ -25,7 +25,7 @@ const MIME = {
 
 const CLEAN_PAGES = new Set([
   '/', '/about', '/services', '/projects', '/technology',
-  '/how-we-work', '/budget-estimator', '/contact',
+  '/how-we-work', '/budget-estimator', '/contact', '/insights', '/admin',
   '/privacy-policy', '/terms-of-use'
 ]);
 
@@ -95,6 +95,8 @@ const server = http.createServer((req, res) => {
 
   let targetRel = urlPath === '/' ? 'index.html' : urlPath.replace(/^\/+/, '');
   if (CLEAN_PAGES.has(urlPath) && urlPath !== '/') {
+    targetRel = `${urlPath.slice(1)}.html`;
+  } else if (/^\/(services|locations|insights)\/[a-z0-9-]+$/.test(urlPath)) {
     targetRel = `${urlPath.slice(1)}.html`;
   }
 

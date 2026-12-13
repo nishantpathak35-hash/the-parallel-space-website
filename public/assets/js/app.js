@@ -1,10 +1,38 @@
 /* ==========================================================================
-   The Parallel Space Private Limited — Flagship Interactive Layer
+   The Parallel Space Private Limited — Flagship Interactive & Lead Attribution
    ========================================================================== */
 (function () {
   'use strict';
   const DATA = window.TPS_DATA || {};
 
+  // Capture UTM & landing-page attribution on first visit (zero PII)
+  try {
+    if (!sessionStorage.getItem('tps_attribution')) {
+      const sp = new URLSearchParams(window.location.search);
+      const utm = {};
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].forEach(k => {
+        const v = sp.get(k);
+        if (v) utm[k] = v.slice(0, 80);
+      });
+      const attr = {
+        landingPage: window.location.pathname,
+        referrer: document.referrer ? document.referrer.slice(0, 160) : '',
+        utm,
+        leadSource: utm.utm_source ? `${utm.utm_source}${utm.utm_medium ? ' / ' + utm.utm_medium : ''}` : (document.referrer ? 'Referral / Search' : 'Direct')
+      };
+      sessionStorage.setItem('tps_attribution', JSON.stringify(attr));
+    }
+  } catch { /* no-op */ }
+
+  function getAttribution() {
+    try {
+      return JSON.parse(sessionStorage.getItem('tps_attribution') || '{}');
+    } catch {
+      return {};
+    }
+  }
+
+  // Privacy-safe analytics event dispatcher (never sends PII or file contents)
   function trackEvent(name, props) {
     try {
       const payload = { event: name, page: window.location.pathname, ...(props || {}) };
@@ -12,6 +40,11 @@
       if (Array.isArray(window.dataLayer)) window.dataLayer.push(payload);
     } catch { /* no-op */ }
   }
+
+  document.addEventListener('click', e => {
+    const el = e.target.closest('[data-track]');
+    if (el) trackEvent(el.getAttribute('data-track'), { label: el.textContent.trim().slice(0, 48) });
+  });
 
   document.querySelectorAll('[data-year]').forEach(el => {
     el.textContent = String(new Date().getFullYear());
@@ -71,7 +104,7 @@
         timer = setTimeout(() => {
           showStage(current + 1);
           scheduleNext();
-        }, durations[current] || 3200);
+        }, durations[current] || 2000);
       }
     };
 
@@ -94,7 +127,7 @@
     scheduleNext();
   }
 
-  // Editorial Expertise Index (Changing Architectural Photograph)
+  // Editorial Expertise Index
   const expIndex = document.getElementById('expertiseIndex');
   const expImg = document.getElementById('expertiseImg');
   const expCap = document.getElementById('expertiseCaption');
@@ -194,7 +227,7 @@
     renderWork();
   }
 
-  // Budget Estimator (Verified Rates: Essential 1800, Executive 2550, Bespoke 3600)
+  // Commercial Fit-Out Cost Calculator (INR 15 Lakh Minimum Qualification)
   const estRoot = document.getElementById('estimatorRoot');
   if (estRoot && DATA.estimator) {
     const cfg = DATA.estimator;
@@ -207,6 +240,8 @@
     const specBtns = document.querySelectorAll('#specGroup .spec-btn');
     const estAmount = document.getElementById('estAmount');
     const estBreakdown = document.getElementById('estBreakdown');
+    const estComponents = document.getElementById('estComponents');
+    const estMinNote = document.getElementById('estMinNote');
     const estWeeks = document.getElementById('estWeeks');
     const useEstimateBtn = document.getElementById('useEstimateBtn');
 
@@ -216,7 +251,7 @@
 
     const clampArea = (raw) => {
       const n = Number(raw);
-      if (!Number.isFinite(n) || n < cfg.minArea) return cfg.minArea;
+      if (!Number.isFinite(n) || n < 500) return 500;
       if (n > cfg.maxArea) return cfg.maxArea;
       return Math.round(n);
     };
@@ -241,7 +276,18 @@
       if (estAmount) estAmount.textContent = `${formatINR(low)} – ${formatINR(high)}`;
       if (estWeeks) estWeeks.textContent = `${tier.weeksMin + scaleWeeks} – ${tier.weeksMax + scaleWeeks} Weeks`;
       if (estBreakdown) {
-        estBreakdown.textContent = `Indicative rate ₹${effectiveRate.toLocaleString('en-IN')}/sq.ft (excl. taxes) · ${tier.label} specification`;
+        estBreakdown.textContent = `Indicative rate ₹${effectiveRate.toLocaleString('en-IN')}/sq.ft (excl. GST) · ${tier.label} specification`;
+      }
+      if (estComponents) {
+        estComponents.textContent = `Indicative allocation: MEP & HVAC ~30% (${formatINR(base * 0.30)}) · Furniture ~22% (${formatINR(base * 0.22)}) · Civil & Partitions ~21% (${formatINR(base * 0.21)}) · Finishes & PM ~27% (${formatINR(base * 0.27)})`;
+      }
+      if (estMinNote) {
+        if (high < 1500000) {
+          estMinNote.style.display = 'block';
+          estMinNote.textContent = 'Note: The Parallel Space undertakes commercial projects with a minimum project value of INR 15 lakh.';
+        } else {
+          estMinNote.style.display = 'none';
+        }
       }
 
       return {
@@ -250,7 +296,8 @@
         typeKey,
         condKey,
         location: locEl ? locEl.value.trim() : '',
-        range: `${formatINR(low)} – ${formatINR(high)}`
+        range: `${formatINR(low)} – ${formatINR(high)}`,
+        base
       };
     };
 
@@ -280,14 +327,14 @@
       useEstimateBtn.addEventListener('click', () => {
         const est = compute();
         try { sessionStorage.setItem('tps_estimate', JSON.stringify(est)); } catch {}
-        trackEvent('budget_estimator_submit', { tier: est.tier });
+        trackEvent('cost_calculator_completion', { tier: est.tier, commercialType: est.typeKey });
         window.location.href = '/contact';
       });
     }
     compute();
   }
 
-  // Contact / Project Brief Form
+  // Commercial Project Enquiry Form
   const form = document.getElementById('consultationForm');
   if (form) {
     try {
@@ -329,6 +376,7 @@
           fileInput.value = '';
         } else {
           field?.classList.remove('invalid');
+          trackEvent('boq_upload', { ext });
         }
       });
     }
@@ -362,17 +410,25 @@
       submitBtn.textContent = 'Sending...';
 
       const attachedFile = fileInput && fileInput.files && fileInput.files[0];
+      const attr = getAttribution();
       const payload = {
         name: document.getElementById('cName').value.trim(),
         company: document.getElementById('cCompany').value.trim(),
+        designation: (document.getElementById('cDesignation')?.value || '').trim(),
         email: document.getElementById('cEmail').value.trim(),
         phone: document.getElementById('cPhone').value.trim(),
         location: (document.getElementById('cLocation')?.value || '').trim(),
-        spaceType: document.getElementById('cType')?.value || '',
+        propertyType: document.getElementById('cType')?.value || 'Corporate workplaces',
         area: (document.getElementById('cArea')?.value || '').trim(),
-        timeline: (document.getElementById('cTimeline')?.value || '').trim(),
+        condition: (document.getElementById('cCondition')?.value || '').trim(),
+        scope: (document.getElementById('cScope')?.value || '').trim(),
+        mobilisationDate: (document.getElementById('cTimeline')?.value || '').trim(),
+        budgetRange: (document.getElementById('cBudget')?.value || '').trim(),
         notes: (document.getElementById('cNotes')?.value || '').trim(),
         attachmentMeta: attachedFile ? { name: attachedFile.name, size: attachedFile.size } : null,
+        utm: attr.utm || null,
+        leadSource: attr.leadSource || 'Direct',
+        landingPage: attr.landingPage || window.location.pathname,
         consent: true,
         sourcePage: window.location.pathname
       };
@@ -388,11 +444,14 @@
           throw new Error(data.error || 'Unable to confirm receipt. Please write to business@theparallelspace.in.');
         }
 
-        fetch('https://formsubmit.co/ajax/business@theparallelspace.in', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({ _subject: `Project Enquiry (${data.refId}) — ${payload.company}`, reference: data.refId, ...payload })
-        }).catch(() => {});
+        // Secondary fallback only if Brevo provider is not yet configured server-side
+        if (data.emailStatus === 'pending_provider_config') {
+          fetch('https://formsubmit.co/ajax/business@theparallelspace.in', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({ _subject: `New Commercial Enquiry | ${payload.company} | ${payload.location || 'NCR'} | ${payload.budgetRange}`, reference: data.refId, ...payload })
+          }).catch(() => {});
+        }
 
         form.style.display = 'none';
         if (successBox) {
@@ -401,7 +460,7 @@
           successBox.classList.add('show');
         }
         try { sessionStorage.removeItem('tps_estimate'); } catch {}
-        trackEvent('lead_enquiry_submitted', { spaceType: payload.spaceType });
+        trackEvent('qualified_enquiry_submission', { propertyType: payload.propertyType, budgetRange: payload.budgetRange });
       } catch (err) {
         if (errorBox) {
           errorBox.textContent = err.message || 'Submission failed. Please try again.';
